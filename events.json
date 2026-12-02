@@ -203,6 +203,18 @@
     "created_at": "2026-11-30T14:07:56.988472+00:00"
   },
   {
+    "id": "c98e777012",
+    "title": "Chocofiesta Navidad",
+    "datetime": "2026-12-19T17:00:00",
+    "end_datetime": "2026-12-19T19:30:00",
+    "location": "Espacio Bellas Vistas, C/ Adrián Pulido, 8, Bellas Vistas, Madrid",
+    "description": "Organizada por las familias de la Escuela Infantil Campanilla. Para recaudar fondos y apoyar la caja de resistencia de las educadoras en huelga. Chocolatada, Cuenta cuentos, Taller Navidad, ¡Y más sorpresas!. ¡Ven a disfrutar en familia!",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/c98e777012.jpg",
+    "image_hash": "843e49f2890408cd4cebce271c875791",
+    "source_id": "img_5365_0",
+    "created_at": "2026-12-02T19:48:43.863486+00:00"
+  },
+  {
     "id": "8aef15dc34",
     "title": "LAS NIÑAS QUE NOS HABITAN",
     "datetime": "2026-12-23T16:00:00.000Z",
