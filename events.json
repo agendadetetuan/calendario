@@ -215,6 +215,18 @@
     "created_at": "2026-11-27T21:38:18.566485+00:00"
   },
   {
+    "id": "60aa579b8c",
+    "title": "JORNADA 28D",
+    "datetime": "2026-12-28T09:00:00",
+    "end_datetime": "2026-12-28T20:00:00",
+    "location": "Esquina de la calle Hermano Gárate con la calle Pensamiento, Madrid",
+    "description": "CONCENTRACIÓN POR LA DEFENSA DEL DERECHO AL ABORTO EN LA PÚBLICA. Todo el día hasta las 20:00h. Frente a la clínica Dator.",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/60aa579b8c.jpg",
+    "image_hash": "bbec60d34b07eb151f573f2039c56a6d",
+    "source_id": "img_5369_0",
+    "created_at": "2026-12-03T19:59:01.398897+00:00"
+  },
+  {
     "id": "aa7848e1e7",
     "title": "Estrenamos diciembre invitando a l@s usuari@s más pequeñ@s de la biblioteca a participar en nuestras actividades. ¡Toma nota! ✏️",
     "datetime": "2026-12-30T16:30:00.000Z",
