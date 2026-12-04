@@ -144,6 +144,18 @@
     "created_at": "2026-11-27T10:27:02.165644+00:00"
   },
   {
+    "id": "9cdd1c0625",
+    "title": "Taller de Manualidades Navideñas",
+    "datetime": "2026-12-18T17:30:00",
+    "end_datetime": null,
+    "location": "Biblioteca Manuel Vázquez Montalbán, Calle Francos Rodríguez 67, Tetuán, Madrid",
+    "description": "¿Te gustaría decorar el árbol de navidad con adornos hechos por ti?🎄🎅🤶 El viernes *18 de diciembre a las 17:30* acércate a la Biblioteca Vázquez Montalbán 📚🏬 para participar en nuestro Taller de Manualidades Navideñas.💫\nPasaremos una tarde súper entretenida dando rienda suelta a la imaginación para crear adornos navideños únicos🎁 ¡Y lo mejor de todo es que te los podrás llevar a casa para decorar tu rincón favorito! ❄️☃️Ni se te ocurra perdértelo, te estaremos esperando. 🤓🤩🤩\n\nPor cuestión de aforo, cada niñ@ podrá ser acompañado sólo por *un adulto*. ¡Sed puntuales!🕠\n\nPara poder participar, es _*necesario*_ apuntarse a través de este enlace: https://bibliotecas.madrid.es/portales/bibliotecas/es/Actividades/Agenda-de-actividades/Taller-de-Manualidades-Navidenas-en-la-Biblioteca-Manuel-Vazquez-Montalban/?vgnextfmt=default&vgnextoid=5a9a39b153142a10VgnVCM100000891ecb1aRCRD&vgnextchannel=23c86cf070dc3510VgnVCM1000008a4a900aRCRD",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/9cdd1c0625.jpg",
+    "image_hash": "0882dc9f8fa5a971841ea302214dc4ef",
+    "source_id": "img_5372_0",
+    "created_at": "2026-12-04T17:16:37.534626+00:00"
+  },
+  {
     "id": "e676e5d62c",
     "title": "*¡Vuelve Francisca, la maestra compostera!*.",
     "datetime": "2026-12-19T11:30:00",
