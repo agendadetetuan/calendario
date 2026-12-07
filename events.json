@@ -120,6 +120,18 @@
     "created_at": "2026-11-27T10:27:02.165644+00:00"
   },
   {
+    "id": "07117f6a2b",
+    "title": "La última ASAMBLEA del año",
+    "datetime": "2026-12-17T19:00:00",
+    "end_datetime": null,
+    "location": "Calle Geranios 22, Madrid",
+    "description": "¡Y habrá picoteo después en la aso!",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/07117f6a2b.jpg",
+    "image_hash": "5edeac133f01d768b2e961b0ad793f7c",
+    "source_id": "img_5374_0",
+    "created_at": "2026-12-07T16:01:50.722658+00:00"
+  },
+  {
     "id": "9cdd1c0625",
     "title": "Taller de Manualidades Navideñas",
     "datetime": "2026-12-18T17:30:00",
