@@ -84,6 +84,18 @@
     "created_at": "2026-12-07T12:54:07.134804+00:00"
   },
   {
+    "id": "647dd9c6d8",
+    "title": "El Taller de Jimena en el Mercadillo Artesanal Lorenzana",
+    "datetime": "2026-12-12T17:00:00",
+    "end_datetime": "2026-12-12T18:30:00",
+    "location": "Mercadillo Artesanal Lorenzana, Madrid",
+    "description": "Visita el mercadillo y disfruta con nosotros de un taller de afieltrado con aguja",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/647dd9c6d8.jpg",
+    "image_hash": "f02d188a59404591a97d2a2a292de9ae",
+    "source_id": "img_5379_0",
+    "created_at": "2026-12-08T16:44:55.802148+00:00"
+  },
+  {
     "id": "01a58d19db",
     "title": "Fiesta de Navidad Winter Party de MakeSpace Madrid",
     "datetime": "2026-12-12T19:00:00",
