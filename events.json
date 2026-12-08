@@ -84,6 +84,18 @@
     "created_at": "2026-12-07T12:54:07.134804+00:00"
   },
   {
+    "id": "01a58d19db",
+    "title": "Fiesta de Navidad Winter Party de MakeSpace Madrid",
+    "datetime": "2026-12-12T19:00:00",
+    "end_datetime": null,
+    "location": "Calle Ruiz Palacios, 7, Tetuán, Madrid",
+    "description": "Fiesta de Navidad / Winter Party de MakeSpace Madrid. 12 de diciembre de 2026, 19:00 a ????. Actividades: Picoteo, Makers hablando de proyectos, Taller de sublimación, Concierto de osciloscopios, Badge conmemorativo. Calle Ruiz Palacios, 7, Metro Tetuán. makespacemadrid.org",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/01a58d19db.jpg",
+    "image_hash": "8704e5c0c414565f9e8ef3d6559e300e",
+    "source_id": "img_5376_0",
+    "created_at": "2026-12-08T07:17:50.883014+00:00"
+  },
+  {
     "id": "44804d4bc6",
     "title": "🎄✨ *ESTA NAVIDAD, TEJEMOS BARRIO*",
     "datetime": "2026-12-13T00:00:00",
