@@ -84,6 +84,18 @@
     "created_at": "2026-12-07T12:54:07.134804+00:00"
   },
   {
+    "id": "5566b475e5",
+    "title": "Posada mexicana con cantos tradicionales y dos piñatas artesanales",
+    "datetime": "2026-12-12T12:30:00",
+    "end_datetime": "2026-12-12T13:30:00",
+    "location": "Lorenzana, Calle de Lorenzana 2, Tetuán, Madrid",
+    "description": "Posada mexicana con cantos tradicionales y dos piñatas artesanales. General: 12 € | Niños hasta 12 años: 10 €. Incluye materiales y no requiere experiencia previa. Reserva imprescindible: https://wa.me/34611874634",
+    "image_url": null,
+    "image_hash": null,
+    "source_id": "img_5381_1",
+    "created_at": "2026-12-10T11:49:49.675273+00:00"
+  },
+  {
     "id": "647dd9c6d8",
     "title": "El Taller de Jimena en el Mercadillo Artesanal Lorenzana",
     "datetime": "2026-12-12T17:00:00",
