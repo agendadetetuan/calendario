@@ -240,6 +240,17 @@
     "created_at": "2026-12-04T17:16:37.534626+00:00"
   },
   {
+    "id": "manual-1797020989296",
+    "title": "Paseo histórico guiado",
+    "datetime": "2026-12-19T10:00:00.000Z",
+    "end_datetime": null,
+    "location": "Kiosko de La Paloma, Madrid",
+    "description": "",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/manual-1797020989296.jpg",
+    "source_id": "manual",
+    "created_at": "2026-12-11T20:29:56.425Z"
+  },
+  {
     "id": "e676e5d62c",
     "title": "*¡Vuelve Francisca, la maestra compostera!*.",
     "datetime": "2026-12-19T11:30:00",
