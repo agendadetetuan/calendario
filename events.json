@@ -24,6 +24,18 @@
     "created_at": "2026-09-02T15:21:12.773108+00:00"
   },
   {
+    "id": "4b31678ccb",
+    "title": "Veraneos de Tetuán",
+    "datetime": "2026-12-12T18:00:00",
+    "end_datetime": null,
+    "location": "Centro Comunitario Guatemala, Calle Celanova, 2, Tetuán, Madrid",
+    "description": "Grupo de Teatro Comunitario de Tetuán PRESENTA Veraneos de Tetuán Dirección: Jorge Cassino",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/4b31678ccb.jpg",
+    "image_hash": "81f4ca38ed660696c8a03b550f2eb606",
+    "source_id": "img_5399_0",
+    "created_at": "2026-12-13T12:20:18.354733+00:00"
+  },
+  {
     "id": "b68e3fdb86",
     "title": "Mercadillo de artistas y artesanos",
     "datetime": "2026-12-13T11:00:00",
