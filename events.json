@@ -179,6 +179,18 @@
     "created_at": "2026-12-11T11:00:23.881346+00:00"
   },
   {
+    "id": "c655bddbff",
+    "title": "Acto Informativo Educación Pública",
+    "datetime": "2026-12-21T18:30:00",
+    "end_datetime": null,
+    "location": "Calle Geranios 22, Madrid",
+    "description": "Dónde estábamos? Dónde estamos? Y a dónde queremos ir?",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/c655bddbff.jpg",
+    "image_hash": "6de73d950cfed907f1183737d80af585",
+    "source_id": "img_5398_0",
+    "created_at": "2026-12-13T12:18:15.891885+00:00"
+  },
+  {
     "id": "8aef15dc34",
     "title": "LAS NIÑAS QUE NOS HABITAN",
     "datetime": "2026-12-23T16:00:00.000Z",
