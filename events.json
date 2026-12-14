@@ -108,6 +108,18 @@
     "created_at": "2026-11-27T10:27:02.165644+00:00"
   },
   {
+    "id": "63f938ad1a",
+    "title": "MENTES PENSANTES DE MENÚS PARA NAVIDAD",
+    "datetime": "2026-12-17T10:30:00",
+    "end_datetime": "2026-12-17T13:30:00",
+    "location": "Mercado Municipal de Tetuán, C. del Marqués de Viana, 4, Tetuán, Madrid",
+    "description": "Una performance en homenaje a todas esas personas que se rompen la cabeza para dar buen comer a sus familias por Navidad",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/63f938ad1a.jpg",
+    "image_hash": "93299ae1d898346c4be9bb14add41cdf",
+    "source_id": "img_5402_0",
+    "created_at": "2026-12-14T14:18:14.646422+00:00"
+  },
+  {
     "id": "c4be212c38",
     "title": "FIESTA DE INVIERNO DESPEDIMOS EL AÑO",
     "datetime": "2026-12-17T11:00:00",
