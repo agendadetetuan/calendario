@@ -238,6 +238,18 @@
     "created_at": "2026-12-01T16:26:37.910385+00:00"
   },
   {
+    "id": "535aaa7437",
+    "title": "NOCHEVIEJA En la Enre",
+    "datetime": "2026-12-31T01:00:00",
+    "end_datetime": "2026-12-31T08:00:00",
+    "location": "La Enre, Calle Coruña 5, Madrid",
+    "description": "LAS ENTRADAS FÍSICAS SE PUEDEN COMPRAR EN EL PROPIO ESPACIO C/ CORUÑA 5",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/535aaa7437.jpg",
+    "image_hash": "5fb5271c9e8905daa4638898301b9d5a",
+    "source_id": "img_5405_0",
+    "created_at": "2026-12-15T12:15:59.281525+00:00"
+  },
+  {
     "id": "manual-1797331373428",
     "title": "Club de lectura: \"Los tiempos idealistas\" de Belén Soto",
     "datetime": "2027-01-25T18:00:00.000Z",
