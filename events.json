@@ -84,6 +84,18 @@
     "created_at": "2026-11-27T10:27:02.165644+00:00"
   },
   {
+    "id": "621635298f",
+    "title": "Buenos Días Tetuán",
+    "datetime": "2026-12-16T19:30:00",
+    "end_datetime": null,
+    "location": "Radio Almenara",
+    "description": "Buenos Días Tetuán en radio almenara de ventilla al extra-radio en el 106.7fm",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/621635298f.jpg",
+    "image_hash": "8c49c9c9fd02152fbc7590f11b881119",
+    "source_id": "img_5407_0",
+    "created_at": "2026-12-15T14:31:14.740597+00:00"
+  },
+  {
     "id": "63f938ad1a",
     "title": "MENTES PENSANTES DE MENÚS PARA NAVIDAD",
     "datetime": "2026-12-17T10:30:00",
