@@ -143,6 +143,18 @@
     "created_at": "2026-12-11T20:29:56.425Z"
   },
   {
+    "id": "f7291c44b6",
+    "title": "Reunión de vecinos",
+    "datetime": "2026-12-19T11:00:00",
+    "end_datetime": null,
+    "location": "Plaza del Oeste, Ventilla, Madrid",
+    "description": "11h: Ven a nuestra reunión de vecinos y te explicamos cómo plantar cara.",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/f7291c44b6.jpg",
+    "image_hash": "7c8157897e19fae4572c438139c89a1b",
+    "source_id": "img_5411_0",
+    "created_at": "2026-12-16T18:39:43.875815+00:00"
+  },
+  {
     "id": "manual-1797367815551",
     "title": "Documental, taller y comida popular",
     "datetime": "2026-12-19T11:00:00.000Z",
