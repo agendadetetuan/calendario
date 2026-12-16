@@ -108,6 +108,18 @@
     "created_at": "2026-12-07T16:01:50.722658+00:00"
   },
   {
+    "id": "63fa47420c",
+    "title": "Recogida de cosecha veraniega y siembra de cultivos invernales",
+    "datetime": "2026-12-18T16:30:00",
+    "end_datetime": null,
+    "location": "Huerta de la Dehesa de la Villa, Dehesa de la Villa, Madrid",
+    "description": "🥬👩‍🌾El próximo viernes 18 de diciembre, a partir de las 16:30h, nos vemos en la huerta de la Dehesa de la Villa🌱👩‍🌾\n\nRecogeremos la última cosecha veraniega y sembraremos algunos cultivos invernales ❄\n\n¡Os esperamos!🙌\n\nhttps://t.me/AgendaCIEADehesaDeLaVilla",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/63fa47420c.jpg",
+    "image_hash": "de709338e076f095f51d612ab6bed9db",
+    "source_id": "img_5409_0",
+    "created_at": "2026-12-16T16:11:55.594110+00:00"
+  },
+  {
     "id": "9cdd1c0625",
     "title": "Taller de Manualidades Navideñas",
     "datetime": "2026-12-18T17:30:00",
@@ -131,6 +143,17 @@
     "created_at": "2026-12-11T20:29:56.425Z"
   },
   {
+    "id": "manual-1797367815551",
+    "title": "Documental, taller y comida popular",
+    "datetime": "2026-12-19T11:00:00.000Z",
+    "end_datetime": null,
+    "location": "Lorenzana 2, Madrid",
+    "description": "",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/manual-1797367815551.jpg",
+    "source_id": "manual",
+    "created_at": "2026-12-15T20:50:22.207Z"
+  },
+  {
     "id": "e676e5d62c",
     "title": "*¡Vuelve Francisca, la maestra compostera!*.",
     "datetime": "2026-12-19T11:30:00",
@@ -141,17 +164,6 @@
     "image_hash": "268843fba18ce00d810ae0448152ea6b",
     "source_id": "img_5358_0",
     "created_at": "2026-11-30T14:07:56.988472+00:00"
-  },
-  {
-    "id": "manual-1797367815551",
-    "title": "Documental, taller y comida popular",
-    "datetime": "2026-12-19T11:00:00.000Z",
-    "end_datetime": null,
-    "location": "Lorenzana 2, Madrid",
-    "description": "",
-    "image_url": "https://agendadetetuan.github.io/calendario/images/manual-1797367815551.jpg",
-    "source_id": "manual",
-    "created_at": "2026-12-15T20:50:22.207Z"
   },
   {
     "id": "manual-1797253646118",
