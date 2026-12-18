@@ -24,42 +24,6 @@
     "created_at": "2026-09-02T15:21:12.773108+00:00"
   },
   {
-    "id": "63f938ad1a",
-    "title": "MENTES PENSANTES DE MENÚS PARA NAVIDAD",
-    "datetime": "2026-12-17T10:30:00",
-    "end_datetime": "2026-12-17T13:30:00",
-    "location": "Mercado Municipal de Tetuán, C. del Marqués de Viana, 4, Tetuán, Madrid",
-    "description": "Una performance en homenaje a todas esas personas que se rompen la cabeza para dar buen comer a sus familias por Navidad",
-    "image_url": "https://agendadetetuan.github.io/calendario/images/63f938ad1a.jpg",
-    "image_hash": "93299ae1d898346c4be9bb14add41cdf",
-    "source_id": "img_5402_0",
-    "created_at": "2026-12-14T14:18:14.646422+00:00"
-  },
-  {
-    "id": "c4be212c38",
-    "title": "FIESTA DE INVIERNO DESPEDIMOS EL AÑO",
-    "datetime": "2026-12-17T11:00:00",
-    "end_datetime": "2026-12-17T13:30:00",
-    "location": "Espacio de Igualdad, Madrid",
-    "description": "Os invitamos a nuestra fiesta de invierno, para cerrar el año. Tendremos picoteo, música en directo, juegos y actividades para celebrar y despedir el 2026 juntas. ¡Prepárate para bailar y disfrutar! Entrada libre hasta completar aforo",
-    "image_url": "https://agendadetetuan.github.io/calendario/images/c4be212c38.jpg",
-    "image_hash": "aea7796b1b13313a5eb8ded7f2166b13",
-    "source_id": "img_5383_0",
-    "created_at": "2026-12-10T18:12:41.962339+00:00"
-  },
-  {
-    "id": "07117f6a2b",
-    "title": "La última ASAMBLEA del año",
-    "datetime": "2026-12-17T19:00:00",
-    "end_datetime": null,
-    "location": "Calle Geranios 22, Madrid",
-    "description": "¡Y habrá picoteo después en la aso!",
-    "image_url": "https://agendadetetuan.github.io/calendario/images/07117f6a2b.jpg",
-    "image_hash": "5edeac133f01d768b2e961b0ad793f7c",
-    "source_id": "img_5374_0",
-    "created_at": "2026-12-07T16:01:50.722658+00:00"
-  },
-  {
     "id": "63fa47420c",
     "title": "Recogida de cosecha veraniega y siembra de cultivos invernales",
     "datetime": "2026-12-18T16:30:00",
