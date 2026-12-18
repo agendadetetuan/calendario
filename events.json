@@ -117,6 +117,18 @@
     "created_at": "2026-12-16T18:39:48.928028+00:00"
   },
   {
+    "id": "b4ddd419cf",
+    "title": "TODOS LOS DISCOS SON GRANDES CON ALCALÁ NORTE",
+    "datetime": "2026-12-19T13:00:00",
+    "end_datetime": null,
+    "location": "Centro Cultural Eduardo Úrculo, Tetuán, Madrid",
+    "description": "Alcalá Norte en Tetuán en una nueva edición de 'Tetuán Distrito Pódcast' con el periodista musical Julio Ruiz y su programa 'Todos los discos son grandes'.",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/b4ddd419cf.jpg",
+    "image_hash": "7b98cfb997800213d4253c3d8c15422f",
+    "source_id": "img_5421_0",
+    "created_at": "2026-12-18T11:07:12.377580+00:00"
+  },
+  {
     "id": "c98e777012",
     "title": "Chocofiesta Navidad",
     "datetime": "2026-12-19T17:00:00",
