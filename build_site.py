@@ -227,7 +227,9 @@ def build_event_page(tpl, ev, d, upcoming):
   <meta name="twitter:card" content="{'summary_large_image' if ev.get('image_url') else 'summary'}" />
   <meta name="theme-color" content="#003DA5" />
   <link rel="manifest" href="../../manifest.json" />
-  <link rel="icon" href="../../icon-192.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../../favicon-48.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   {fonts}
   {event_jsonld(ev, d, url)}
