@@ -47,17 +47,6 @@
     "created_at": "2026-12-16T18:39:43.875815+00:00"
   },
   {
-    "id": "manual-1797367815551",
-    "title": "Documental, taller y comida popular",
-    "datetime": "2026-12-19T11:00:00.000Z",
-    "end_datetime": null,
-    "location": "Lorenzana 2, Madrid",
-    "description": "",
-    "image_url": "https://agendadetetuan.github.io/calendario/images/manual-1797367815551.jpg",
-    "source_id": "manual",
-    "created_at": "2026-12-15T20:50:22.207Z"
-  },
-  {
     "id": "e676e5d62c",
     "title": "*¡Vuelve Francisca, la maestra compostera!*.",
     "datetime": "2026-12-19T11:30:00",
@@ -70,15 +59,15 @@
     "created_at": "2026-11-30T14:07:56.988472+00:00"
   },
   {
-    "id": "manual-1797253646118",
-    "title": "\"La pequeña genia y la noche de las brujas\"",
-    "datetime": "2026-12-19T11:30:00.000Z",
+    "id": "manual-1797367815551",
+    "title": "Documental, taller y comida popular",
+    "datetime": "2026-12-19T11:00:00.000Z",
     "end_datetime": null,
-    "location": "Librería Remedios. Calle del Doctor Santero 11, Madrid",
-    "description": "Este sábado 19 a las 12:30 tenemos PLANAZO gratuito para chavalada de a partir de 9 años con el autor de tebeos Álvaro Ortiz. Taller-presentación de \"la pequeña genia\".\n\nPara dudas: eventoslibreriaremedios@gmail.com",
-    "image_url": "https://agendadetetuan.github.io/calendario/images/manual-1797253646118.jpg",
+    "location": "Lorenzana 2, Madrid",
+    "description": "",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/manual-1797367815551.jpg",
     "source_id": "manual",
-    "created_at": "2026-12-14T13:07:31.869Z"
+    "created_at": "2026-12-15T20:50:22.207Z"
   },
   {
     "id": "346763bf8f",
@@ -91,6 +80,17 @@
     "image_hash": null,
     "source_id": "img_5411_1",
     "created_at": "2026-12-16T18:39:48.928028+00:00"
+  },
+  {
+    "id": "manual-1797253646118",
+    "title": "\"La pequeña genia y la noche de las brujas\"",
+    "datetime": "2026-12-19T11:30:00.000Z",
+    "end_datetime": null,
+    "location": "Librería Remedios. Calle del Doctor Santero 11, Madrid",
+    "description": "Este sábado 19 a las 12:30 tenemos PLANAZO gratuito para chavalada de a partir de 9 años con el autor de tebeos Álvaro Ortiz. Taller-presentación de \"la pequeña genia\".\n\nPara dudas: eventoslibreriaremedios@gmail.com",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/manual-1797253646118.jpg",
+    "source_id": "manual",
+    "created_at": "2026-12-14T13:07:31.869Z"
   },
   {
     "id": "b4ddd419cf",
@@ -190,8 +190,8 @@
   },
   {
     "id": "85b1d9f5f1",
-    "title": "🚨🚨🚨🚨🚨🚨🚨🚨🚨",
-    "datetime": "2026-12-30T19:00:00",
+    "title": "Asamblea extraordinaria",
+    "datetime": "2026-12-30T18:00:00.000Z",
     "end_datetime": null,
     "location": null,
     "description": "🚨🚨🚨🚨🚨🚨🚨🚨🚨\nLa Organización de Vivienda de Tetuán cambiamos fechas para hacer balance y coger fuerza para seguir luchando contra el negocio de la vivienda, la especulación y la gentrificación de nuestro barrio. Sabemos que por muchas épocas festivas que sean la lucha no cesa.\n\n*El próximo miércoles 30 de diciembre tendremos una asamblea extraordinaria*. Como siempre en La Enredadera a las 19h.\n\n*Los días 24 y 31 de diciembre NO habrá asamblea abierta* \n\nNOS VEMOS EN LAS CALLES HACIENDO COMUNIDAD ENTRE LES VECINES ✨",
