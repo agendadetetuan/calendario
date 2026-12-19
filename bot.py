@@ -4,7 +4,9 @@ Bot Agenda Tetuán — usa OpenRouter (gratis) para leer texto e imágenes
 """
 
 import os
+import re
 import json
+import hmac
 import base64
 import hashlib
 import logging
@@ -22,6 +24,10 @@ from github import Github, GithubException
 load_dotenv()
 logging.basicConfig(format='%(asctime)s [%(levelname)s] %(message)s', level=logging.INFO)
 log = logging.getLogger(__name__)
+# httpx registra cada peticion con su URL completa, y la URL de Telegram contiene el token del bot:
+# se silencia para que el token no aparezca nunca en los logs de Render.
+for _noisy in ("httpx", "httpcore"):
+    logging.getLogger(_noisy).setLevel(logging.WARNING)
 
 # ─── CONFIG ───────────────────────────────────────────────────────────────────
 log.info("Cargando configuracion...")
@@ -580,51 +586,135 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE):
         ok = add_event(event_data, source_id=f"img_{msg.message_id}_{i}", image_bytes=img)
         await notify_admin(context, event_data, ok)
 
-# ─── API KEY ──────────────────────────────────────────────────────────────────
-ADMIN_API_KEY = os.environ.get("ADMIN_API_KEY", "165db66c54673e7b364301cf0f986a5761c9149d5da589139eb525bda7e89e19")
+# ─── SEGURIDAD DEL PANEL DE ADMINISTRACION ────────────────────────────────────
+# La contrasena vive SOLO en Render (variable ADMIN_PASSWORD); la web nunca lleva ninguna clave en su
+# codigo. La web envia la contrasena a /login y el bot devuelve una sesion firmada que caduca.
+ADMIN_PASSWORD  = os.environ.get("ADMIN_PASSWORD", "")
+SESSION_HOURS   = 8
+MAX_BODY_BYTES  = 15 * 1024 * 1024
+ALLOWED_ORIGINS = {o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "https://agendadetetuan.github.io").split(",") if o.strip()}
+IMAGE_EXTS      = {"jpg", "jpeg", "png", "webp", "gif"}
+if not ADMIN_PASSWORD:
+    log.warning("ADMIN_PASSWORD no esta definida: el panel de administracion queda DESACTIVADO")
+_SESSION_KEY = hashlib.sha256(("agenda-tetuan-session|" + ADMIN_PASSWORD).encode()).digest()
+
+def make_session_token() -> str:
+    exp = str(int(_time.time()) + SESSION_HOURS * 3600)
+    return exp + "." + hmac.new(_SESSION_KEY, exp.encode(), hashlib.sha256).hexdigest()
+
+def valid_session_token(token: str) -> bool:
+    if not ADMIN_PASSWORD or not token:
+        return False
+    try:
+        exp, sig = token.split(".", 1)
+        good = hmac.new(_SESSION_KEY, exp.encode(), hashlib.sha256).hexdigest()
+        return hmac.compare_digest(sig, good) and int(exp) > _time.time()
+    except Exception:
+        return False
+
+# Limite GLOBAL de intentos fallidos (vale aunque el atacante cambie de IP)
+LOGIN_MAX_FAILS, LOGIN_WINDOW = 8, 600
+_login_fails: list = []
+def login_blocked() -> bool:
+    now = _time.time()
+    _login_fails[:] = [t for t in _login_fails if now - t < LOGIN_WINDOW]
+    return len(_login_fails) >= LOGIN_MAX_FAILS
+
+def safe_image_name(name) -> str:
+    """Solo letras, numeros, . _ - ; sin rutas (../) y con extension de imagen."""
+    base = re.sub(r"[^A-Za-z0-9._-]", "_", os.path.basename(str(name or "")))[:80].strip("._") or "manual"
+    stem, dot, ext = base.rpartition(".")
+    if dot and ext.lower() in IMAGE_EXTS:
+        return base
+    return (stem if dot else base) + ".jpg"
 
 # ─── SERVIDOR WEB CON API ─────────────────────────────────────────────────────
 class APIHandler(BaseHTTPRequestHandler):
     def _cors(self):
-        self.send_header("Access-Control-Allow-Origin", "*")
+        origin = self.headers.get("Origin", "")
+        if origin in ALLOWED_ORIGINS:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Admin-Key")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+
+    def _json(self, status, obj):
+        data = json.dumps(obj, ensure_ascii=False).encode()
+        self.send_response(status); self._cors()
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers(); self.wfile.write(data)
 
     def do_OPTIONS(self):
         self.send_response(200); self._cors(); self.end_headers()
 
     def do_GET(self):
-        path = self.path.strip("/")
+        path = self.path.split("?")[0].strip("/")     # la web llama a /locations?t=... (anti-cache)
         if path == "locations":
             locations, _ = load_locations()
             self.send_response(200); self._cors()
-            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Type", "application/json; charset=utf-8")
             self.end_headers()
             self.wfile.write(json.dumps(locations, ensure_ascii=False).encode())
         else:
             self.send_response(200); self._cors(); self.end_headers()
             self.wfile.write(b"Bot Agenda Tetuan OK")
 
-    def do_POST(self):
-        key = self.headers.get("X-Admin-Key", "")
-        if key != ADMIN_API_KEY:
-            self.send_response(401); self._cors(); self.end_headers()
-            self.wfile.write(b'{"error":"Unauthorized"}'); return
+    def _login(self, body):
+        if not ADMIN_PASSWORD:
+            return self._json(503, {"ok": False, "error": "Panel desactivado"})
+        if login_blocked():
+            return self._json(429, {"ok": False, "error": "Demasiados intentos"})
+        pwd = str(body.get("password", ""))
+        if hmac.compare_digest(pwd.encode(), ADMIN_PASSWORD.encode()):
+            _login_fails.clear()
+            log.info("Admin inicio sesion")
+            return self._json(200, {"ok": True, "token": make_session_token(), "hours": SESSION_HOURS})
+        _login_fails.append(_time.time())
+        log.warning("Intento de login fallido")
+        return self._json(401, {"ok": False, "error": "Contrasena incorrecta"})
 
-        length = int(self.headers.get("Content-Length", 0))
-        body   = json.loads(self.rfile.read(length)) if length else {}
-        action = self.path.strip("/")
+    def do_POST(self):
+        action = self.path.split("?")[0].strip("/")
+        try:
+            length = int(self.headers.get("Content-Length", 0) or 0)
+        except ValueError:
+            return self._json(400, {"error": "Bad request"})
+
+        # La autenticacion se comprueba ANTES de leer el cuerpo
+        if action == "login":
+            if length > 4096:
+                return self._json(413, {"error": "Payload too large"})
+        else:
+            auth = self.headers.get("Authorization", "")
+            if not valid_session_token(auth[7:] if auth.startswith("Bearer ") else ""):
+                return self._json(401, {"error": "Unauthorized"})
+            if length > MAX_BODY_BYTES:
+                return self._json(413, {"error": "Payload too large"})
+
+        try:
+            body = json.loads(self.rfile.read(length)) if length else {}
+            if not isinstance(body, dict):
+                raise ValueError("body")
+        except Exception:
+            return self._json(400, {"error": "Invalid JSON"})
+
+        if action == "login":
+            return self._login(body)
 
         try:
             if action == "delete":
-                event_id = body.get("id", "")
+                event_id = str(body.get("id", ""))
                 events, sha = load_events()
                 events = [e for e in events if e.get("id") != event_id]
                 ok = save_events(events, sha)
                 log.info(f"Admin borro evento {event_id}")
-                resp = json.dumps({"ok": ok}).encode()
-            elif action == "save":
-                events = body.get("events", [])
+                return self._json(200, {"ok": ok})
+            if action == "save":
+                events = body.get("events")
+                if not isinstance(events, list) or not all(isinstance(e, dict) for e in events):
+                    return self._json(400, {"error": "events invalido"})
                 old_events, sha = load_events()
                 old_ids = {e.get("id") for e in old_events}
                 new_ones = [e for e in events if e.get("id") not in old_ids]
@@ -633,31 +723,31 @@ class APIHandler(BaseHTTPRequestHandler):
                     for ne in new_ones:
                         increment_stats(ne.get("datetime", ""))
                 log.info(f"Admin guardo {len(events)} eventos ({len(new_ones)} nuevos)")
-                resp = json.dumps({"ok": ok}).encode()
-            elif action == "locations/save":
-                locations = body.get("locations", [])
+                return self._json(200, {"ok": ok})
+            if action == "locations/save":
+                locations = body.get("locations")
+                if not isinstance(locations, list) or not all(isinstance(x, str) for x in locations):
+                    return self._json(400, {"error": "locations invalido"})
                 locations = sorted(set(loc.strip() for loc in locations if loc.strip()))
                 old_locs, sha_locs = load_locations()
                 ok = save_locations(locations, sha_locs)
                 log.info(f"Admin guardo {len(locations)} ubicaciones")
-                resp = json.dumps({"ok": ok}).encode()
-            elif action == "upload-image":
-                img_b64  = body.get("image_b64", "")
-                filename = body.get("filename", "manual.jpg")
-                img_bytes = base64.standard_b64decode(img_b64)
+                return self._json(200, {"ok": ok})
+            if action == "upload-image":
+                try:
+                    img_bytes = base64.b64decode(str(body.get("image_b64", "")), validate=True)
+                except Exception:
+                    return self._json(400, {"error": "imagen invalida"})
+                if not img_bytes:
+                    return self._json(400, {"error": "imagen vacia"})
+                filename = safe_image_name(body.get("filename", "manual.jpg"))
                 url = upload_image_to_github(img_bytes, filename)
                 log.info(f"Admin subio imagen: {filename}")
-                resp = json.dumps({"ok": bool(url), "url": url}).encode()
-            else:
-                resp = json.dumps({"error": "unknown action"}).encode()
-
-            self.send_response(200); self._cors()
-            self.send_header("Content-Type", "application/json")
-            self.end_headers(); self.wfile.write(resp)
+                return self._json(200, {"ok": bool(url), "url": url})
+            return self._json(404, {"error": "unknown action"})
         except Exception as e:
             log.error(f"API error: {e}")
-            self.send_response(500); self._cors(); self.end_headers()
-            self.wfile.write(json.dumps({"error": str(e)}).encode())
+            return self._json(500, {"error": "Error interno"})
 
     def log_message(self, format, *args):
         pass

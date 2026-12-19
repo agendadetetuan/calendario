@@ -429,15 +429,13 @@
 <script>
 const EVENTS_JSON_URL = './events.json';
 const BOT_API_URL     = 'https://calendario-517t.onrender.com';
-const ADMIN_API_KEY   = '165db66c54673e7b364301cf0f986a5761c9149d5da589139eb525bda7e89e19';
-const ADMIN_PWD_HASH  = '165db66c54673e7b364301cf0f986a5761c9149d5da589139eb525bda7e89e19';
 const WEB_URL         = 'https://agendadetetuan.github.io/calendario/';
 
 const MESES   = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 const MESES_L = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const DIAS    = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
 
-let allEvents=[], currentFilter='todos', isGrid=true, adminUnlocked=false, editingId=null, allLocations=[];
+let allEvents=[], currentFilter='todos', isGrid=true, adminUnlocked=false, adminToken=sessionStorage.getItem('agt')||'', editingId=null, allLocations=[];
 
 async function loadEvents(){
   try{
@@ -543,7 +541,7 @@ document.getElementById('btn-loc-save').onclick=async()=>{
   const msg=document.getElementById('loc-msg');
   msg.style.display='none';
   try{
-    const r=await fetch(BOT_API_URL+'/locations/save',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':ADMIN_API_KEY},body:JSON.stringify({locations:pendingLocations})});
+    const r=await adminPost('/locations/save',{locations:pendingLocations});
     const d=await r.json();
     if(d.ok){allLocations=[...pendingLocations];msg.style.cssText='display:block;background:#d4edda;color:#155724;padding:10px;border-radius:6px;margin-bottom:12px;';msg.textContent='✅ Ubicaciones guardadas';}
     else{msg.style.cssText='display:block;background:#f8d7da;color:#721c24;padding:10px;border-radius:6px;margin-bottom:12px;';msg.textContent='Error al guardar';}
@@ -702,10 +700,32 @@ document.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',(
 document.getElementById('btn-grid').onclick=()=>{isGrid=true;document.getElementById('btn-grid').classList.add('active');document.getElementById('btn-list').classList.remove('active');renderEvents(currentFilter);};
 document.getElementById('btn-list').onclick=()=>{isGrid=false;document.getElementById('btn-list').classList.add('active');document.getElementById('btn-grid').classList.remove('active');renderEvents(currentFilter);};
 
-async function sha256(str){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');}
-document.getElementById('admin-fab').onclick=()=>{if(adminUnlocked){openAdminPanel();return;}document.getElementById('admin-login-overlay').classList.add('open');setTimeout(()=>document.getElementById('admin-pwd-input').focus(),100);};
+// La contraseña NO está en esta página: se envía al bot (/login) y éste devuelve una sesión que caduca.
+function adminSessionValid(){return !!adminToken && Number(adminToken.split('.')[0])*1000>Date.now();}
+function endAdminSession(){adminToken='';adminUnlocked=false;sessionStorage.removeItem('agt');}
+async function adminPost(path,body){
+  const r=await fetch(BOT_API_URL+path,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+adminToken},body:JSON.stringify(body)});
+  if(r.status===401){endAdminSession();throw new Error('La sesión ha caducado: cierra el panel y vuelve a entrar con la contraseña');}
+  return r;
+}
+document.getElementById('admin-fab').onclick=()=>{if(adminSessionValid()){adminUnlocked=true;openAdminPanel();return;}document.getElementById('admin-login-overlay').classList.add('open');setTimeout(()=>document.getElementById('admin-pwd-input').focus(),100);};
 document.getElementById('admin-pwd-cancel').onclick=()=>{document.getElementById('admin-login-overlay').classList.remove('open');document.getElementById('admin-pwd-input').value='';document.getElementById('admin-pwd-error').textContent='';};
-async function checkPassword(){const pwd=document.getElementById('admin-pwd-input').value;const hash=await sha256(pwd);if(hash===ADMIN_PWD_HASH){adminUnlocked=true;document.getElementById('admin-login-overlay').classList.remove('open');document.getElementById('admin-pwd-input').value='';document.getElementById('admin-pwd-error').textContent='';openAdminPanel();}else{document.getElementById('admin-pwd-error').textContent='Contraseña incorrecta';document.getElementById('admin-pwd-input').value='';}}
+async function checkPassword(){
+  const input=document.getElementById('admin-pwd-input'),err=document.getElementById('admin-pwd-error'),btn=document.getElementById('admin-pwd-submit');
+  const pwd=input.value; if(!pwd) return;
+  btn.disabled=true;err.style.color='var(--gris-texto)';err.textContent='Conectando… (si el servidor estaba dormido puede tardar hasta un minuto)';
+  try{
+    const r=await fetch(BOT_API_URL+'/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pwd})});
+    const d=await r.json().catch(()=>({}));
+    err.style.color='';
+    if(r.ok&&d.token){adminToken=d.token;adminUnlocked=true;sessionStorage.setItem('agt',adminToken);
+      document.getElementById('admin-login-overlay').classList.remove('open');input.value='';err.textContent='';openAdminPanel();}
+    else if(r.status===429){err.textContent='Demasiados intentos fallidos. Espera unos minutos.';input.value='';}
+    else if(r.status===503){err.textContent='El panel está desactivado en el servidor (falta configurar la contraseña).';}
+    else{err.textContent='Contraseña incorrecta';input.value='';}
+  }catch(e){err.style.color='';err.textContent='No se pudo conectar con el servidor. Inténtalo de nuevo en un momento.';}
+  btn.disabled=false;
+}
 document.getElementById('admin-pwd-submit').onclick=checkPassword;
 document.getElementById('admin-pwd-input').addEventListener('keydown',e=>{if(e.key==='Enter')checkPassword();});
 function openAdminPanel(){
@@ -753,11 +773,7 @@ async function uploadImageViaBot(file, eventId){
     const reader=new FileReader();
     const b64=await new Promise((res,rej)=>{reader.onload=()=>res(reader.result.split(',')[1]);reader.onerror=rej;reader.readAsDataURL(file);});
     showMsg('form-msg','Subiendo imagen al servidor…');
-    const r=await fetch(BOT_API_URL+'/upload-image',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','X-Admin-Key':ADMIN_API_KEY},
-      body:JSON.stringify({image_b64:b64,filename:eventId+'.jpg'})
-    });
+    const r=await adminPost('/upload-image',{image_b64:b64,filename:eventId+'.jpg'});
     if(!r.ok){
       const err=await r.text();
       console.error('Upload error HTTP',r.status,err);
@@ -818,11 +834,11 @@ async function deleteEvent(id){
 }
 
 async function saveEvents(){
-  try{const r=await fetch(BOT_API_URL+'/save',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':ADMIN_API_KEY},body:JSON.stringify({events:allEvents})});const data=await r.json();if(!data.ok)throw new Error(data.error||'Error');console.log('Guardado OK');}
+  try{const r=await adminPost('/save',{events:allEvents});const data=await r.json();if(!data.ok)throw new Error(data.error||'Error');console.log('Guardado OK');}
   catch(e){console.error(e);alert('Error al guardar: '+e.message);}
 }
 async function deleteEventFromBot(id){
-  try{const r=await fetch(BOT_API_URL+'/delete',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':ADMIN_API_KEY},body:JSON.stringify({id})});const data=await r.json();if(!data.ok)throw new Error(data.error||'Error');return true;}
+  try{const r=await adminPost('/delete',{id});const data=await r.json();if(!data.ok)throw new Error(data.error||'Error');return true;}
   catch(e){console.error(e);alert('Error al borrar: '+e.message);return false;}
 }
 function showMsg(id,text,type='ok'){const el=document.getElementById(id);el.textContent=text;el.style.display='block';el.style.background=type==='error'?'#ffe5e5':'#e8fff2';el.style.borderColor=type==='error'?'#e55':'#5cb85c';el.style.color=type==='error'?'#a00':'#2d6a2d';if(type==='ok')setTimeout(()=>el.style.display='none',3000);}
