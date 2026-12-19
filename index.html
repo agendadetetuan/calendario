@@ -3,7 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agenda Tetuán</title>
+  <title>Agenda de Tetuán (Madrid) | Actividades culturales y vecinales</title>
+  <meta name="description" content="Consulta la agenda de Tetuán: actividades culturales, talleres, conciertos, eventos vecinales y reivindicativos en el distrito de Madrid. Actualizada y gratuita" />
+  <link rel="canonical" href="https://agendadetetuan.github.io/calendario/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Agenda de Tetuán" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Agenda de Tetuán (Madrid) | Actividades culturales y vecinales" />
+  <meta property="og:description" content="Consulta la agenda de Tetuán: actividades culturales, talleres, conciertos, eventos vecinales y reivindicativos en el distrito de Madrid. Actualizada y gratuita" />
+  <meta property="og:url" content="https://agendadetetuan.github.io/calendario/" />
+  <meta property="og:image" content="https://agendadetetuan.github.io/calendario/icon-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Agenda de Tetuán (Madrid) | Actividades culturales y vecinales" />
+  <meta name="twitter:description" content="Consulta la agenda de Tetuán: actividades culturales, talleres, conciertos, eventos vecinales y reivindicativos en el distrito de Madrid. Actualizada y gratuita" />
+  <meta name="twitter:image" content="https://agendadetetuan.github.io/calendario/icon-512.png" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","@id":"https://agendadetetuan.github.io/calendario/#website","name":"Agenda de Tetuán","alternateName":"Agenda Tetuán","url":"https://agendadetetuan.github.io/calendario/","description":"Consulta la agenda de Tetuán: actividades culturales, talleres, conciertos, eventos vecinales y reivindicativos en el distrito de Madrid. Actualizada y gratuita","inLanguage":"es","publisher":{"@type":"Organization","name":"Agenda Tetuán","url":"https://agendadetetuan.github.io/calendario/","sameAs":["https://t.me/agendatetuan","https://whatsapp.com/channel/0029VaES4k37tkj1KHDp232S"]}}
+  </script>
+  <!--SSR-JSONLD-->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54'><rect x='7' y='7' width='40' height='40' rx='6' fill='%23E3051B' transform='rotate(45 27 27)'/><rect x='14' y='14' width='26' height='26' rx='3' fill='%23fff' transform='rotate(45 27 27)'/><text x='27' y='33' text-anchor='middle' font-family='serif' font-size='17' font-weight='700' fill='%23E3051B'>T</text></svg>" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#003DA5" />
@@ -41,7 +59,7 @@
     .header-sub { font-size:0.78rem; color:var(--gris-texto); margin-top:3px; }
 
     .tagline-bar { background:var(--azul); padding:8px 0; }
-    .tagline-bar div { max-width:1100px; margin:0 auto; padding:0 24px; text-align:center; font-size:0.78rem; color:rgba(255,255,255,0.9); letter-spacing:0.5px; }
+    .tagline-bar h1 { max-width:1100px; margin:0 auto; padding:0 24px; text-align:center; font-size:0.78rem; color:rgba(255,255,255,0.9); letter-spacing:0.5px; font-weight:400; }
 
     main { max-width:1100px; margin:0 auto; padding:32px 24px 64px; }
 
@@ -54,7 +72,7 @@
     .view-btn.active { background:var(--azul); border-color:var(--azul); color:#fff; }
 
     .month-divider { grid-column:1/-1; display:flex; align-items:center; gap:12px; margin:16px 0 4px; }
-    .month-label { font-family:'Fraunces',serif; font-size:1.1rem; font-weight:600; color:var(--azul); white-space:nowrap; }
+    .month-label { margin:0; font-family:'Fraunces',serif; font-size:1.1rem; font-weight:600; color:var(--azul); white-space:nowrap; }
     .month-line { flex:1; height:1px; background:var(--gris-borde); }
 
     .events-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; }
@@ -69,7 +87,9 @@
     .date-weekday { font-size:0.75rem; font-weight:700; color:var(--azul); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:2px; }
     .card-info { flex:1; min-width:0; }
     .badge-hoy { background:var(--rojo); color:#fff; font-size:0.58rem; font-weight:700; padding:2px 7px; border-radius:20px; text-transform:uppercase; letter-spacing:0.5px; vertical-align:middle; margin-left:6px; }
-    .event-title { font-family:'Fraunces',serif; font-size:1.15rem; font-weight:600; color:var(--negro); line-height:1.25; margin-bottom:6px; cursor:pointer; }
+    .event-title { font-family:'Fraunces',serif; font-size:1.15rem; font-weight:600; color:var(--negro); line-height:1.25; margin:0 0 6px; cursor:pointer; }
+    .event-title a { color:inherit; text-decoration:none; }
+    a.btn-more { text-decoration:none; }
     .event-title:hover { color:var(--azul); }
     .meta-item { display:flex; align-items:flex-start; gap:6px; font-size:0.85rem; color:var(--gris-texto); margin-bottom:3px; }
     .meta-icon { flex-shrink:0; font-size:0.82rem; }
@@ -232,7 +252,7 @@
 </div>
 
 <div class="tagline-bar">
-  <div>actividades de ocio, cultura y reivindicativas en el distrito de Tetuán, Madrid</div>
+  <h1>actividades de ocio, cultura y reivindicativas en el distrito de Tetuán, Madrid</h1>
 </div>
 
 <main>
@@ -246,7 +266,8 @@
       <button class="view-btn" id="btn-list" title="Lista">☰</button>
     </div>
   </div>
-  <div class="events-grid" id="events-container">
+  <section class="events-grid" id="events-container" aria-label="Próximas actividades en Tetuán">
+    <!--SSR-EVENTS-START-->
     <div class="loading">
       <div class="loading-dots">
         <div class="loading-dot"></div>
@@ -255,7 +276,8 @@
       </div>
       <p>Cargando actividades…</p>
     </div>
-  </div>
+    <!--SSR-EVENTS-END-->
+  </section>
 </main>
 
 <div class="modal-overlay" id="modal-overlay">
@@ -425,7 +447,7 @@ async function loadEvents(){
     allEvents.sort((a,b)=>new Date(a.datetime)-new Date(b.datetime));
     renderEvents(currentFilter);
   }catch{
-    document.getElementById('events-container').innerHTML=
+    if(!document.querySelector('#events-container [data-ssr]')) document.getElementById('events-container').innerHTML=
       '<div class="empty-state"><h2>Sin eventos todavía</h2><p>Publica en @agendatetuan y aparecerán aquí</p></div>';
   }
   loadStats();
@@ -558,6 +580,12 @@ function getEventIcon(text){
   return '📌';
 }
 
+function escH(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+// URL propia de cada evento (misma lógica que build_site.py): evento/<slug>-<hash>/
+function evSlug(t){const s=(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'');return s||'evento';}
+function evHash(id){let h=2166136261;const s=String(id);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return('00000000'+h.toString(16)).slice(-8).slice(0,6);}
+function evUrl(ev){return 'evento/'+evSlug(ev.title)+'-'+evHash(ev.id)+'/';}
+
 function linkify(text){
   if(!text) return '';
   const esc=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -575,22 +603,22 @@ function renderEvents(f){
   evs.forEach((ev,i)=>{
     const d=new Date(ev.datetime),mes=d.getMonth();
     if(mes!==lastMonth){
-      html+=`<div class="month-divider"><span class="month-label">${MESES_L[mes]} ${d.getFullYear()}</span><div class="month-line"></div></div>`;
+      html+=`<div class="month-divider"><h2 class="month-label">${MESES_L[mes]} ${d.getFullYear()}</h2><div class="month-line"></div></div>`;
       lastMonth=mes;
     }
     const esHoy=isToday(d),hora=d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
     const evTitle=ev.title||'';
-    html+=`<div class="event-card">
+    html+=`<article class="event-card">
       <div class="card-top">
         <div class="date-block"><div class="date-weekday">${DIAS[d.getDay()]}</div><div class="date-day">${d.getDate()}</div><div class="date-month">${MESES[mes]}</div></div>
         <div class="card-info">
-          <div class="event-title" onclick="openModal(${i})">${evTitle}${esHoy?'<span class="badge-hoy">Hoy</span>':''}</div>
+          <h3 class="event-title"><a href="${evUrl(ev)}" onclick="openModal(${i});return false;">${evTitle}</a>${esHoy?'<span class="badge-hoy">Hoy</span>':''}</h3>
           <div class="meta-item"><span class="meta-icon">🕐</span>${hora}</div>
           ${ev.location?`<div class="meta-item"><span class="meta-icon">📍</span>${ev.location}</div>`:''}
         </div>
       </div>
       ${ev.description?`<div class="event-desc">${linkify(ev.description)}</div>`:''}
-      ${ev.image_url?`<img src="${ev.image_url}" alt="Cartel" style="width:100%;border-radius:8px;margin-top:4px;object-fit:cover;max-height:220px;" loading="lazy" onerror="this.style.display='none'" />`:''}
+      ${ev.image_url?`<img src="${ev.image_url}" alt="Cartel: ${escH(evTitle)}" style="width:100%;border-radius:8px;margin-top:4px;object-fit:cover;max-height:220px;" loading="lazy" onerror="this.style.display='none'" />`:''}
       <div class="card-actions">
         <a class="btn-gcal" href="${buildGCalUrl(ev)}" target="_blank">📅 Google Calendar</a>
         <a class="btn-ics" href="#" onclick="dlICS(${i},event)">⬇ .ICS</a>
@@ -602,7 +630,7 @@ function renderEvents(f){
         <a class="btn-share tg" href="${buildTGShare(ev)}" target="_blank">✈️ Telegram</a>
         <button class="btn-share" onclick="nativeShare(${i})">↗ Más</button>
       </div>
-    </div>`;
+    </article>`;
   });
   c.innerHTML=html;
 }
