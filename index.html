@@ -499,7 +499,7 @@ function setupLocationAutocomplete(inputId, suggestionsId){
     if(!q){box.style.display='none';return;}
     const matches=allLocations.filter(l=>l.toLowerCase().includes(q));
     if(!matches.length){box.style.display='none';return;}
-    box.innerHTML=matches.map((l,i)=>`<div class="loc-suggestion" data-idx="${i}">${l}</div>`).join('');
+    box.innerHTML=matches.map((l,i)=>`<div class="loc-suggestion" data-idx="${i}">${escH(l)}</div>`).join('');
     box.style.display='block';
     activeIdx=-1;
     box.querySelectorAll('.loc-suggestion').forEach(el=>{
@@ -524,7 +524,7 @@ function renderLocAdmin(){
   const container=document.getElementById('loc-list-admin');
   if(!container) return;
   container.innerHTML=pendingLocations.map((l,i)=>
-    `<span class="loc-tag">${l}<button onclick="removeLoc(${i})">✕</button></span>`
+    `<span class="loc-tag">${escH(l)}<button onclick="removeLoc(${i})">✕</button></span>`
   ).join('');
 }
 function removeLoc(i){pendingLocations.splice(i,1);renderLocAdmin();}
@@ -587,7 +587,7 @@ function evUrl(ev){return 'evento/'+evSlug(ev.title)+'-'+evHash(ev.id)+'/';}
 
 function linkify(text){
   if(!text) return '';
-  const esc=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const esc=escH(text);   // escapa & < > " : sin las comillas se podía salir del atributo href
   return esc
     .replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener" style="color:var(--azul);word-break:break-all;">$1</a>')
     .replace(/([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,})/g,'<a href="mailto:$1" style="color:var(--azul);">$1</a>');
@@ -611,13 +611,13 @@ function renderEvents(f){
       <div class="card-top">
         <div class="date-block"><div class="date-weekday">${DIAS[d.getDay()]}</div><div class="date-day">${d.getDate()}</div><div class="date-month">${MESES[mes]}</div></div>
         <div class="card-info">
-          <h3 class="event-title"><a href="${evUrl(ev)}" onclick="openModal(${i});return false;">${evTitle}</a>${esHoy?'<span class="badge-hoy">Hoy</span>':''}</h3>
+          <h3 class="event-title"><a href="${evUrl(ev)}" onclick="openModal(${i});return false;">${escH(evTitle)}</a>${esHoy?'<span class="badge-hoy">Hoy</span>':''}</h3>
           <div class="meta-item"><span class="meta-icon">🕐</span>${hora}</div>
-          ${ev.location?`<div class="meta-item"><span class="meta-icon">📍</span>${ev.location}</div>`:''}
+          ${ev.location?`<div class="meta-item"><span class="meta-icon">📍</span>${escH(ev.location)}</div>`:''}
         </div>
       </div>
       ${ev.description?`<div class="event-desc">${linkify(ev.description)}</div>`:''}
-      ${ev.image_url?`<img src="${ev.image_url}" alt="Cartel: ${escH(evTitle)}" style="width:100%;border-radius:8px;margin-top:4px;object-fit:cover;max-height:220px;" loading="lazy" onerror="this.style.display='none'" />`:''}
+      ${ev.image_url?`<img src="${escH(ev.image_url)}" alt="Cartel: ${escH(evTitle)}" style="width:100%;border-radius:8px;margin-top:4px;object-fit:cover;max-height:220px;" loading="lazy" onerror="this.style.display='none'" />`:''}
       <div class="card-actions">
         <a class="btn-gcal" href="${buildGCalUrl(ev)}" target="_blank">📅 Google Calendar</a>
         <a class="btn-ics" href="#" onclick="dlICS(${i},event)">⬇ .ICS</a>
@@ -644,11 +644,12 @@ function buildGCalUrl(ev){
   const e=toGCal(edt.toISOString?edt.toISOString():edt);
   return`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&dates=${s}/${e}&details=${encodeURIComponent(ev.description||'')}&location=${encodeURIComponent(ev.location||'Tetuán, Madrid')}`;
 }
+function oneLine(s){return String(s==null?'':s).replace(/[\r\n]+/g,' ');}   // un salto de línea en el título podía colar campos en el .ics
 function buildICS(ev){
   const s=toGCal(ev.datetime);
   const edt=ev.end_datetime?new Date(ev.end_datetime):(()=>{const x=new Date(ev.datetime);x.setHours(x.getHours()+2);return x;})();
   const e=toGCal(edt.toISOString?edt.toISOString():edt);
-  return`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:${ev.title}\nDTSTART:${s}\nDTEND:${e}\nLOCATION:${ev.location||'Tetuán, Madrid'}\nDESCRIPTION:${(ev.description||'').replace(/\n/g,'\\n')}\nEND:VEVENT\nEND:VCALENDAR`;
+  return`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:${oneLine(ev.title)}\nDTSTART:${s}\nDTEND:${e}\nLOCATION:${oneLine(ev.location||'Tetuán, Madrid')}\nDESCRIPTION:${(ev.description||'').replace(/\n/g,'\\n')}\nEND:VEVENT\nEND:VCALENDAR`;
 }
 function dlICS(idx,e){
   e.preventDefault();
@@ -677,7 +678,7 @@ function openModal(idx){
   document.getElementById('modal-title').textContent=ev.title;
   document.getElementById('modal-meta').innerHTML=`
     <div class="meta-item"><span class="meta-icon">📅</span>${d.getDate()} de ${MESES_L[d.getMonth()]} · ${hora}</div>
-    ${ev.location?`<div class="meta-item"><span class="meta-icon">📍</span>${ev.location}</div>`:''}`;
+    ${ev.location?`<div class="meta-item"><span class="meta-icon">📍</span>${escH(ev.location)}</div>`:''}`;
   document.getElementById('modal-desc').innerHTML=linkify(ev.description||'');
   const imgEl=document.getElementById('modal-img');
   if(ev.image_url){imgEl.src=ev.image_url;imgEl.style.display='block';imgEl.onerror=()=>imgEl.style.display='none';}
@@ -803,11 +804,11 @@ function renderAdminList(){
   if(!upcoming.length){c.innerHTML='<p style="color:var(--gris-texto);font-size:0.85rem;">No hay eventos próximos</p>';return;}
   c.innerHTML=upcoming.map(ev=>{
     const d=new Date(ev.datetime);
-    return`<div class="admin-event-item"><span class="aei-date">${d.getDate()} ${MESES[d.getMonth()]}</span><span class="aei-title">${ev.title}</span><button onclick="openEdit('${ev.id}')">Editar</button><button class="del" onclick="deleteEvent('${ev.id}')">Borrar</button></div>`;
+    return`<div class="admin-event-item"><span class="aei-date">${d.getDate()} ${MESES[d.getMonth()]}</span><span class="aei-title">${escH(ev.title)}</span><button onclick="openEdit(${escH(JSON.stringify(ev.id))})">Editar</button><button class="del" onclick="deleteEvent(${escH(JSON.stringify(ev.id))})">Borrar</button></div>`;
   }).join('');
 }
 
-function openEdit(id){const ev=allEvents.find(e=>e.id===id);if(!ev)return;editingId=id;document.getElementById('e-title').value=ev.title||'';document.getElementById('e-datetime').value=toLocal(ev.datetime);document.getElementById('e-end').value=toLocal(ev.end_datetime);document.getElementById('e-location').value=ev.location||'';document.getElementById('e-desc').value=ev.description||'';document.getElementById('e-image').value='';const curImg=document.getElementById('e-current-img');curImg.innerHTML=ev.image_url?`<img src="${ev.image_url}" style="max-height:80px;border-radius:6px;margin-top:4px;" /> <small style="color:var(--gris-texto)">Imagen actual</small>`:'';document.getElementById('edit-msg').style.display='none';document.getElementById('edit-overlay').classList.add('open');}
+function openEdit(id){const ev=allEvents.find(e=>e.id===id);if(!ev)return;editingId=id;document.getElementById('e-title').value=ev.title||'';document.getElementById('e-datetime').value=toLocal(ev.datetime);document.getElementById('e-end').value=toLocal(ev.end_datetime);document.getElementById('e-location').value=ev.location||'';document.getElementById('e-desc').value=ev.description||'';document.getElementById('e-image').value='';const curImg=document.getElementById('e-current-img');curImg.innerHTML=ev.image_url?`<img src="${escH(ev.image_url)}" style="max-height:80px;border-radius:6px;margin-top:4px;" /> <small style="color:var(--gris-texto)">Imagen actual</small>`:'';document.getElementById('edit-msg').style.display='none';document.getElementById('edit-overlay').classList.add('open');}
 document.getElementById('edit-close').onclick=()=>document.getElementById('edit-overlay').classList.remove('open');
 document.getElementById('btn-update-event').onclick=async()=>{
   const idx=allEvents.findIndex(e=>e.id===editingId);if(idx<0)return;
@@ -843,14 +844,15 @@ async function deleteEventFromBot(id){
 }
 function showMsg(id,text,type='ok'){const el=document.getElementById(id);el.textContent=text;el.style.display='block';el.style.background=type==='error'?'#ffe5e5':'#e8fff2';el.style.borderColor=type==='error'?'#e55':'#5cb85c';el.style.color=type==='error'?'#a00':'#2d6a2d';if(type==='ok')setTimeout(()=>el.style.display='none',3000);}
 
+function cdata(s){return String(s==null?'':s).replace(/]]>/g,']]]]><![CDATA[>');}
 function generateRSS(){
   const sorted=[...allEvents].sort((a,b)=>new Date(b.datetime)-new Date(a.datetime));
   const items=sorted.map(ev=>`    <item>
-      <title><![CDATA[${ev.title}]]></title>
-      <description><![CDATA[${[ev.location?'📍 '+ev.location:'',ev.description||''].filter(Boolean).join(' · ')}]]></description>
+      <title><![CDATA[${cdata(ev.title)}]]></title>
+      <description><![CDATA[${cdata([ev.location?'📍 '+ev.location:'',ev.description||''].filter(Boolean).join(' · '))}]]></description>
       <pubDate>${new Date(ev.datetime).toUTCString()}</pubDate>
-      <guid>${ev.id}</guid>
-      ${ev.image_url?`<enclosure url="${ev.image_url}" type="image/jpeg" />`:''}
+      <guid>${escH(ev.id)}</guid>
+      ${ev.image_url?`<enclosure url="${escH(ev.image_url)}" type="image/jpeg" />`:''}
     </item>`).join('\n');
   return`<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
