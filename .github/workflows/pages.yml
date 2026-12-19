@@ -1,0 +1,45 @@
+# Genera la web prerenderizada (build_site.py) y la publica en GitHub Pages.
+# Requiere: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+name: Publicar web (prerenderizado + GitHub Pages)
+
+on:
+  push:
+    branches: [main]          # cualquier cambio: eventos del bot, panel admin, código, imágenes
+  schedule:
+    - cron: "20 23 * * *"     # a diario, siempre pasada la medianoche en Madrid: los eventos de ayer dejan de salir como próximos
+  workflow_dispatch:          # botón "Run workflow" para lanzarlo a mano
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false   # si el bot hace varios commits seguidos, se encolan y se publica el último
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fecha real del último cambio de events.json (para el sitemap)
+        run: echo "LASTMOD_HOME=$(git log -1 --format=%cs -- events.json)" >> "$GITHUB_ENV"
+      - name: Generar sitio (HTML con eventos, páginas por evento, sitemap, robots)
+        run: python3 build_site.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
