@@ -246,7 +246,7 @@ def build_event_page(tpl, ev, d, upcoming):
 """
 
 def build_sitemap(upcoming, lastmod):
-    urls = [(SITE, lastmod), (SITE + "faq.html", None)] + [(SITE + ev_path(ev), None) for d, ev in upcoming]
+    urls = [(SITE, lastmod), (SITE + "faq.html", None), (SITE + "difunde.html", None)] + [(SITE + ev_path(ev), None) for d, ev in upcoming]
     rows = "".join(f"  <url><loc>{esc(u)}</loc>" + (f"<lastmod>{lm}</lastmod>" if lm else "") + "</url>\n" for u, lm in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n"
 

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Ayuda a difundir! · Agenda de Tetuán</title>
+  <meta name="description" content="Ayuda a difundir la Agenda de Tetuán: mensajes listos para copiar o compartir en WhatsApp, Telegram y redes sociales, y cartel para imprimir en tu espacio vecinal." />
+  <link rel="canonical" href="https://agendadetetuan.github.io/calendario/difunde.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Agenda de Tetuán" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="¡Ayuda a difundir! · Agenda de Tetuán" />
+  <meta property="og:description" content="Mensajes listos para copiar o compartir y cartel para imprimir: ayuda a que más gente del barrio conozca la Agenda de Tetuán." />
+  <meta property="og:url" content="https://agendadetetuan.github.io/calendario/difunde.html" />
+  <meta property="og:image" content="https://agendadetetuan.github.io/calendario/cartel-agenda-tetuan.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#003DA5" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rojo:#E3051B; --rojo-suave:#FFF0F1; --azul:#003DA5; --azul-claro:#E8EEFF;
+      --blanco:#FFFFFF; --fondo:#F7F7F9; --borde:#E2E2E8; --gris:#6B6B80; --negro:#18181F;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:var(--fondo); color:var(--negro); font-family:'DM Sans',sans-serif; line-height:1.5; }
+
+    header { background:var(--blanco); border-bottom:3px solid var(--rojo); }
+    .header-inner { max-width:820px; margin:0 auto; padding:18px 24px; display:flex; align-items:center; gap:14px; }
+    .brand { display:flex; align-items:center; gap:14px; text-decoration:none; color:inherit; }
+    .logo-svg { width:50px; height:50px; flex-shrink:0; }
+    .brand-name { font-family:'Fraunces',serif; font-size:1.8rem; font-weight:700; line-height:1.1; }
+    .brand-name span { color:var(--rojo); }
+    .brand-name .brand-sub { display:block; color:var(--gris); font-size:0.78rem; color:var(--gris); margin-top:2px; font-family:'DM Sans',sans-serif; font-weight:400; }
+    .tagline-bar { background:var(--azul); padding:7px 24px; text-align:center; font-size:0.78rem; color:rgba(255,255,255,0.9); letter-spacing:0.3px; }
+
+    main { max-width:820px; margin:0 auto; padding:36px 24px 56px; }
+    h1 { font-family:'Fraunces',serif; font-size:2.4rem; line-height:1.1; color:var(--azul); margin-bottom:10px; }
+    .lead { font-size:1.05rem; color:var(--gris); margin-bottom:32px; }
+    h2 { font-family:'Fraunces',serif; font-size:1.35rem; line-height:1.25; color:var(--negro); margin-bottom:14px; }
+
+    section { background:var(--blanco); border:1.5px solid var(--borde); border-radius:16px; padding:24px; margin-bottom:22px; }
+    .msg-box { background:var(--fondo); border:1.5px dashed #c9c9d4; border-radius:12px; padding:16px 18px; margin-bottom:14px; }
+    .msg-box pre { font-family:'DM Sans',sans-serif; font-size:0.98rem; line-height:1.6; white-space:pre-wrap; word-break:break-word; color:var(--negro); }
+    .msg-box a { color:var(--azul); }
+
+    .actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:24px; border:none; font-family:'DM Sans',sans-serif; font-size:0.95rem; font-weight:700; color:#fff; text-decoration:none; cursor:pointer; transition:opacity .15s; }
+    .btn:hover { opacity:.9; }
+    .btn svg { width:18px; height:18px; flex-shrink:0; }
+    .btn.copy { background:var(--rojo); font-size:1rem; padding:12px 24px; }
+    .btn.wa { background:#25D366; } .btn.tg { background:#229ED9; }
+    .btn.x { background:#18181F; } .btn.bsky { background:#1185FE; }
+    .btn.fb { background:#1877F2; } .btn.li { background:#0A66C2; }
+    .btn.native { background:var(--azul); }
+    .btn.pdf { background:var(--azul); font-size:1rem; padding:13px 26px; }
+    .hint { font-size:0.85rem; color:var(--gris); margin-top:12px; }
+    .status { min-height:1.2em; font-size:0.85rem; font-weight:600; color:#1a7f37; margin-top:8px; }
+
+    .poster { display:grid; grid-template-columns:minmax(0,300px) 1fr; gap:24px; align-items:start; }
+    .poster img { width:100%; height:auto; border-radius:10px; border:1px solid var(--borde); box-shadow:0 4px 18px rgba(0,0,0,.10); display:block; }
+    .poster p { margin-bottom:18px; }
+
+    footer { border-top:2px solid var(--borde); padding:28px 24px; text-align:center; background:var(--blanco); }
+    .back-btn { display:inline-flex; align-items:center; gap:8px; background:var(--azul); color:#fff; padding:12px 24px; border-radius:24px; text-decoration:none; font-weight:700; margin-bottom:14px; }
+    footer p { font-size:0.8rem; color:var(--gris); }
+    footer a:not(.back-btn) { color:var(--azul); }
+
+    @media (max-width:640px) {
+      h1 { font-size:1.9rem; }
+      .brand-name { font-size:1.5rem; }
+      section { padding:18px; }
+      .poster { grid-template-columns:1fr; }
+      .poster img { max-width:320px; margin:0 auto; }
+      .btn { padding:10px 16px; font-size:0.9rem; }
+      .btn.copy, .btn.pdf { width:100%; justify-content:center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="./" aria-label="Ir a la agenda">
+      <svg class="logo-svg" viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="7" y="7" width="40" height="40" rx="6" fill="#E3051B" transform="rotate(45 27 27)"/>
+        <rect x="14" y="14" width="26" height="26" rx="3" fill="#fff" transform="rotate(45 27 27)"/>
+        <text x="27" y="33" text-anchor="middle" font-family="serif" font-size="17" font-weight="700" fill="#E3051B">T</text>
+      </svg>
+      <span class="brand-name">Agenda <span>Tetuán</span><span class="brand-sub">Tetuán, Madrid</span></span>
+    </a>
+  </div>
+</header>
+<div class="tagline-bar">actividades de ocio, cultura y reivindicativas en el distrito de Tetuán, Madrid</div>
+
+<main>
+  <h1>¡Ayuda a difundir!</h1>
+  <p class="lead">Cuantas más personas conozcan la agenda, más fácil será enterarse de lo que pasa en el barrio. Copia el mensaje o compártelo con un botón.</p>
+
+  <section id="mensaje-general" aria-labelledby="t-general">
+    <h2 id="t-general">Envía este mensaje a tus contactos o comparte en tus redes</h2>
+    <div class="msg-box"><pre id="msg1">🗓️ Prueba la Agenda de #Tetuán
+🤳🏾 Recibe avisos de actividades organizadas en tu barrio: talleres, fiestas, conciertos, movilizaciones...
+Canal de información dinamizado por colectivos de la zona 😉
+👉🏾 Únete en WhatsApp
+<a href="https://whatsapp.com/channel/0029VaES4k37tkj1KHDp232S" target="_blank" rel="noopener">https://whatsapp.com/channel/0029VaES4k37tkj1KHDp232S</a>
+👉🏾 O en Telegram
+<a href="https://t.me/agendatetuan" target="_blank" rel="noopener">https://t.me/agendatetuan</a>
+♻️ Comparte este mensaje con contactos o en tus redes</pre></div>
+    <div class="actions">
+      <button type="button" class="btn copy" data-copy="msg1">📋 Copiar texto</button>
+      <a class="btn wa" data-share="whatsapp" data-src="msg1" href="https://wa.me/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp</a>
+      <a class="btn tg" data-share="telegram" data-src="msg1" href="https://t.me/share/url?url=https%3A%2F%2Fagendadetetuan.github.io%2Fcalendario%2F" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.829.941z"/></svg>
+        Telegram</a>
+      <a class="btn fb" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fagendadetetuan.github.io%2Fcalendario%2F" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn li" data-share="linkedin" data-src="msg1" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">LinkedIn</a>
+      <button type="button" class="btn native" data-native="msg1" hidden>↗ Compartir…</button>
+    </div>
+    <p class="status" role="status" aria-live="polite" data-status="msg1"></p>
+    <p class="hint">Instagram no permite compartir texto desde una web: pulsa «Copiar texto» y pégalo en tu publicación, historia o mensaje. Facebook solo comparte el enlace de la agenda; si quieres añadir el mensaje, cópialo antes.</p>
+  </section>
+
+  <section id="mensaje-corto" aria-labelledby="t-corto">
+    <h2 id="t-corto">Y otro para Twitter y Bluesky</h2>
+    <div class="msg-box"><pre id="msg2">🗓️ Prueba la Agenda de #Tetuán
+
+👉🏽 Actividades vecinales, cultura, ocio y medio ambiente
+
+🤳🏻 Consulta el calendario en la web o instala la app y guarda las actividades que prefieras en tu agenda personal
+<a href="https://agendadetetuan.github.io/calendario" target="_blank" rel="noopener">https://agendadetetuan.github.io/calendario</a></pre></div>
+    <div class="actions">
+      <button type="button" class="btn copy" data-copy="msg2">📋 Copiar texto</button>
+      <a class="btn x" data-share="x" data-src="msg2" href="https://x.com/intent/tweet" target="_blank" rel="noopener">X (Twitter)</a>
+      <a class="btn bsky" data-share="bluesky" data-src="msg2" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Bluesky</a>
+    </div>
+    <p class="status" role="status" aria-live="polite" data-status="msg2"></p>
+  </section>
+
+  <section id="cartel" aria-labelledby="t-cartel">
+    <h2 id="t-cartel">Imprime el cartel</h2>
+    <div class="poster">
+      <a href="cartel-agenda-tetuan.jpg" target="_blank" rel="noopener" aria-label="Abrir el cartel a tamaño completo">
+        <img src="cartel-agenda-tetuan.jpg" width="1000" height="1414" loading="lazy" alt="Cartel «El barrio no para. ¿Y tú cómo te enteras?» de Agenda de Tetuán, con códigos QR para el canal de WhatsApp, el canal de Telegram y la web y app" />
+      </a>
+      <div>
+        <p>Puedes descargarlo, imprimirlo y colocarlo en tu espacio vecinal, centro cultural, comercio o cualquier espacio del barrio donde pueda verlo más gente</p>
+        <a class="btn pdf" href="https://www.labroma.org/blog/wp-content/uploads/2026/12/agenda-de-tetuan-cartel-a4.pdf" target="_blank" rel="noopener">📥 Descargar cartel en PDF (tamaño A4)</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a href="./" class="back-btn">← Volver a la agenda</a>
+  <p>Agenda Tetuán · Tetuán, Madrid · <a href="https://t.me/agendatetuan" target="_blank" rel="noopener">@agendatetuan</a> · <a href="faq.html">Preguntas frecuentes</a></p>
+</footer>
+
+<script>
+(function(){
+  var WEB='https://agendadetetuan.github.io/calendario/';
+  var enc=encodeURIComponent;
+  function textOf(id){return document.getElementById(id).textContent.trim();}
+  function flash(id,msg){var s=document.querySelector('[data-status="'+id+'"]');if(!s)return;s.textContent=msg;clearTimeout(s._t);s._t=setTimeout(function(){s.textContent='';},3500);}
+  async function copyText(t){
+    try{await navigator.clipboard.writeText(t);return true;}
+    catch(e){
+      var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;top:0;left:0';
+      document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(_){}ta.remove();return ok;
+    }
+  }
+  // Enlaces de compartir construidos a partir del propio texto visible (una sola fuente de verdad)
+  var builders={
+    whatsapp:function(t){return 'https://wa.me/?text='+enc(t);},
+    telegram:function(t){return 'https://t.me/share/url?url='+enc(WEB)+'&text='+enc(t);},
+    linkedin:function(t){return 'https://www.linkedin.com/feed/?shareActive=true&text='+enc(t);},
+    x:function(t){return 'https://x.com/intent/tweet?text='+enc(t);},
+    bluesky:function(t){return 'https://bsky.app/intent/compose?text='+enc(t);}
+  };
+  document.querySelectorAll('[data-share][data-src]').forEach(function(a){
+    var b=builders[a.dataset.share]; if(b) a.href=b(textOf(a.dataset.src));
+  });
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    var label=btn.textContent;
+    btn.addEventListener('click',async function(){
+      var id=btn.dataset.copy, ok=await copyText(textOf(id));
+      btn.textContent=ok?'✅ ¡Copiado!':label; if(ok) setTimeout(function(){btn.textContent=label;},2200);
+      flash(id,ok?'Texto copiado: ya puedes pegarlo donde quieras.':'No se ha podido copiar automáticamente: selecciona el texto y cópialo.');
+    });
+  });
+  if(navigator.share){
+    document.querySelectorAll('[data-native]').forEach(function(btn){
+      btn.hidden=false;
+      btn.addEventListener('click',function(){navigator.share({text:textOf(btn.dataset.native)}).catch(function(){});});
+    });
+  }
+})();
+</script>
+</body>
+</html>
