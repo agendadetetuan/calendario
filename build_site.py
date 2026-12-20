@@ -177,6 +177,21 @@ EXTRA_CSS = """
     .ev-page ul.mas a { color:var(--azul); text-decoration:none; font-weight:600; } .ev-page ul.mas span { color:var(--gris-texto); font-size:0.85rem; }
 """
 
+def share_desc(ev, d, limit):
+    """«Miércoles 2 de septiembre · 19:00 h · Ateneo de Tetuán — descripción…»: lo que importa de un evento en la vista previa."""
+    loc = (ev.get("location") or "").strip()
+    venue = loc.split(". ")[0] if ". " in loc else loc
+    head = f"{DIAS_L[d.weekday()].capitalize()} {d.day} de {MESES_L[d.month - 1].lower()}"
+    if has_time(d):
+        head += f" · {d:%H:%M} h"
+    if venue:
+        head += f" · {plain(venue, 60)}"
+    body = plain(ev.get("description"))
+    full = head + (" — " + body if body else ".")
+    if len(full) > limit:
+        full = full[:limit].rsplit(" ", 1)[0].rstrip(",.;:-—") + "…"
+    return full
+
 def build_event_page(tpl, ev, d, upcoming):
     url = SITE + ev_path(ev)
     css = re.search(r"<style>(.*?)</style>", tpl, re.S).group(1)
@@ -185,7 +200,8 @@ def build_event_page(tpl, ev, d, upcoming):
     footer = re.search(r"<footer>.*?</footer>", tpl, re.S).group(0).replace('href="./', 'href="../../')
     footer = re.sub(r'\s*·\s*<a href="#" onclick="downloadRSS\(\);return false;">.*?</a>', "", footer, flags=re.S)
     title = f"{ev['title']} · {d.day} {MESES[d.month - 1]} {d.year} | Agenda de Tetuán"
-    desc = plain(ev.get("description"), 155) or f"{ev['title']}: {fecha_larga(d)}" + (f", {plain(ev['location'], 60)}" if ev.get("location") else "") + ". Agenda de Tetuán (Madrid)."
+    desc = share_desc(ev, d, 160)          # <meta name="description"> (Google)
+    og_desc = share_desc(ev, d, 240)       # vista previa al compartir (WhatsApp, Telegram, X…)
     img = ev.get("image_url") or SITE + "og-agenda-tetuan.jpg"
     tg = telegram_url(ev)
     body = [f'<nav class="crumb" aria-label="Migas de pan"><a href="../../">Agenda de Tetuán</a> › Actividad</nav>',
@@ -221,7 +237,7 @@ def build_event_page(tpl, ev, d, upcoming):
   <meta property="og:site_name" content="Agenda de Tetuán" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:title" content="{esc(ev['title'])}" />
-  <meta property="og:description" content="{esc(desc)}" />
+  <meta property="og:description" content="{esc(og_desc)}" />
   <meta property="og:url" content="{url}" />
   <meta property="og:image" content="{esc(img)}" />
   <meta name="twitter:card" content="summary_large_image" />

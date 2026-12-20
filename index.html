@@ -664,19 +664,26 @@ function dlICS(idx,e){
   const b=new Blob([buildICS(ev)],{type:'text/calendar'});
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=ev.title.replace(/\s+/g,'_')+'.ics';a.click();
 }
+function evAbsUrl(ev){return WEB_URL+evUrl(ev);}   // https://…/calendario/evento/<título>-<código>/
+function evWhen(ev){
+  const d=new Date(ev.datetime);
+  let s=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+  if(d.getHours()||d.getMinutes()) s+=' · '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+' h';
+  return s;
+}
+function evShareLine(ev){return `${ev.title} — ${evWhen(ev)}${ev.location?' — '+ev.location:''}`;}
 function buildWAShare(ev){
-  const d=new Date(ev.datetime).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
-  const cartel=ev.image_url?('\n\n🖼️ Ver cartel: '+ev.image_url):'';
-  return`https://wa.me/?text=${encodeURIComponent('📅 *'+ev.title+'*\n🕐 '+d+'\n📍 '+(ev.location||'Tetuán, Madrid')+'\n\n'+(ev.description||'')+'\n\n'+WEB_URL+cartel)}`;
+  // título, día/hora, lugar y enlace: la vista previa del enlace trae el cartel y el resumen
+  const txt='📅 *'+ev.title+'*\n🕐 '+evWhen(ev)+(ev.location?'\n📍 '+ev.location:'')+'\n\n'+evAbsUrl(ev);
+  return`https://wa.me/?text=${encodeURIComponent(txt)}`;
 }
 function buildTGShare(ev){
-  const d=new Date(ev.datetime).toLocaleDateString('es-ES',{day:'numeric',month:'long'});
-  return`https://t.me/share/url?url=${encodeURIComponent(WEB_URL)}&text=${encodeURIComponent(`📅 ${ev.title} — ${d} — ${ev.location||'Tetuán'}`)}`;
+  return`https://t.me/share/url?url=${encodeURIComponent(evAbsUrl(ev))}&text=${encodeURIComponent('📅 '+evShareLine(ev))}`;
 }
 async function nativeShare(idx){
   const ev=filterEvents(currentFilter)[idx];
-  if(navigator.share){try{await navigator.share({title:ev.title,text:`${ev.title} — ${ev.location||'Tetuán, Madrid'}`,url:WEB_URL});}catch(e){}}
-  else{await navigator.clipboard?.writeText(WEB_URL+'\n'+ev.title);alert('Enlace copiado');}
+  if(navigator.share){try{await navigator.share({title:ev.title,text:evShareLine(ev),url:evAbsUrl(ev)});}catch(e){}}
+  else{await navigator.clipboard?.writeText(evShareLine(ev)+'\n'+evAbsUrl(ev));alert('Enlace copiado');}
 }
 
 function openModal(idx){

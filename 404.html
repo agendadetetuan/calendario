@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Página no encontrada · Agenda de Tetuán</title>
+  <meta name="robots" content="noindex" />
+  <!-- GitHub Pages sirve este archivo para cualquier dirección que no exista, a cualquier profundidad: rutas absolutas desde /calendario/ -->
+  <base href="/calendario/" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --rojo:#E3051B; --azul:#003DA5; --blanco:#FFFFFF; --fondo:#F7F7F9; --borde:#E2E2E8; --gris:#6B6B80; --negro:#18181F; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:var(--fondo); color:var(--negro); font-family:'DM Sans',sans-serif; line-height:1.5; }
+    header { background:var(--blanco); border-bottom:3px solid var(--rojo); }
+    .header-inner { max-width:820px; margin:0 auto; padding:18px 24px; }
+    .brand { display:inline-flex; align-items:center; gap:14px; text-decoration:none; color:inherit; }
+    .logo-svg { width:50px; height:50px; flex-shrink:0; }
+    .brand-name { font-family:'Fraunces',serif; font-size:1.8rem; font-weight:700; line-height:1.1; }
+    .brand-name .r { color:var(--rojo); }
+    .brand-name .sub { display:block; font-family:'DM Sans',sans-serif; font-size:0.78rem; font-weight:400; color:var(--gris); margin-top:2px; }
+    main { max-width:820px; margin:0 auto; padding:40px 24px 56px; }
+    h1 { font-family:'Fraunces',serif; font-size:2.2rem; line-height:1.15; color:var(--azul); margin-bottom:12px; }
+    .lead { font-size:1.05rem; color:var(--gris); margin-bottom:22px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; background:var(--rojo); color:#fff; padding:13px 26px; border-radius:26px; font-weight:700; font-size:1rem; text-decoration:none; }
+    .btn:hover { opacity:.9; }
+    h2 { font-family:'Fraunces',serif; font-size:1.3rem; margin:36px 0 12px; }
+    ul { list-style:none; background:var(--blanco); border:1.5px solid var(--borde); border-radius:14px; overflow:hidden; }
+    li a { display:flex; gap:14px; align-items:baseline; padding:13px 18px; color:var(--negro); text-decoration:none; border-bottom:1px solid var(--borde); }
+    li:last-child a { border-bottom:none; }
+    li a:hover { background:#fff7f8; }
+    .when { flex-shrink:0; min-width:74px; font-size:0.82rem; font-weight:700; color:var(--rojo); text-transform:uppercase; letter-spacing:.4px; }
+    .what { font-weight:600; }
+    footer { border-top:2px solid var(--borde); padding:24px; text-align:center; background:var(--blanco); font-size:0.82rem; color:var(--gris); }
+    footer a { color:var(--azul); }
+    @media (max-width:640px) { h1 { font-size:1.7rem; } .brand-name { font-size:1.5rem; } li a { flex-direction:column; gap:2px; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="./" aria-label="Ir a la agenda">
+      <svg class="logo-svg" viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="7" y="7" width="40" height="40" rx="6" fill="#E3051B" transform="rotate(45 27 27)"/>
+        <rect x="14" y="14" width="26" height="26" rx="3" fill="#fff" transform="rotate(45 27 27)"/>
+        <text x="27" y="33" text-anchor="middle" font-family="serif" font-size="17" font-weight="700" fill="#E3051B">T</text>
+      </svg>
+      <span class="brand-name">Agenda <span class="r">Tetuán</span><span class="sub">Tetuán, Madrid</span></span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <h1>No encontramos esta página</h1>
+  <p class="lead">Si buscabas un evento, es posible que ya haya pasado o que la dirección haya cambiado. Esto es lo que viene en el barrio:</p>
+  <a class="btn" href="./">📅 Ver la agenda completa</a>
+  <section id="next-wrap" hidden>
+    <h2>Próximas actividades</h2>
+    <ul id="next"></ul>
+  </section>
+</main>
+
+<footer>Agenda Tetuán · Tetuán, Madrid · <a href="faq.html">Preguntas frecuentes</a> · <a href="difunde.html">¡Ayuda a difundir!</a></footer>
+
+<script>
+(function(){
+  var DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'], MESES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  // Misma lógica que index.html y build_site.py para construir la dirección de cada evento
+  function evSlug(t){var s=(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'');return s||'evento';}
+  function evHash(id){var h=2166136261,s=String(id);for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return('00000000'+h.toString(16)).slice(-8).slice(0,6);}
+  function evUrl(ev){return 'evento/'+evSlug(ev.title)+'-'+evHash(ev.id)+'/';}
+  var norm=function(p){return p.replace(/\/?$/,'/');};
+
+  fetch('events.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(evs){
+    var today=new Date(); today.setHours(0,0,0,0);
+    var up=evs.filter(function(e){var d=new Date(e.datetime);return e.id&&e.title&&!isNaN(d)&&d>=today;})
+              .sort(function(a,b){return new Date(a.datetime)-new Date(b.datetime);});
+    // Si el evento sigue existiendo pero cambió su título (y por tanto su dirección), llevamos a la dirección nueva
+    var m=location.pathname.match(/\/evento\/[^\/]*-([0-9a-f]{6})\/?$/);
+    if(m){
+      var ev=up.filter(function(e){return evHash(e.id)===m[1];})[0];
+      if(ev){var target=new URL(evUrl(ev),document.baseURI);
+        if(norm(target.pathname)!==norm(location.pathname)){location.replace(target.href);return;}}
+    }
+    var ul=document.getElementById('next'); up.slice(0,6).forEach(function(e){
+      var d=new Date(e.datetime), li=document.createElement('li'), a=document.createElement('a'), w=document.createElement('span'), t=document.createElement('span');
+      a.href=evUrl(e); w.className='when'; w.textContent=DIAS[d.getDay()]+' '+d.getDate()+' '+MESES[d.getMonth()]; t.className='what'; t.textContent=e.title;
+      a.appendChild(w); a.appendChild(t); li.appendChild(a); ul.appendChild(li);
+    });
+    if(up.length) document.getElementById('next-wrap').hidden=false;
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
