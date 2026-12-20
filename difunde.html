@@ -13,7 +13,11 @@
   <meta property="og:title" content="¡Ayuda a difundir! · Agenda de Tetuán" />
   <meta property="og:description" content="Mensajes listos para copiar o compartir y cartel para imprimir: ayuda a que más gente del barrio conozca la Agenda de Tetuán." />
   <meta property="og:url" content="https://agendadetetuan.github.io/calendario/difunde.html" />
-  <meta property="og:image" content="https://agendadetetuan.github.io/calendario/cartel-agenda-tetuan.jpg" />
+  <meta property="og:image" content="https://agendadetetuan.github.io/calendario/og-agenda-tetuan.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Agenda de Tetuán: el barrio no para. ¿Y tú cómo te enteras?" />
+  <meta name="twitter:image" content="https://agendadetetuan.github.io/calendario/og-agenda-tetuan.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#003DA5" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2" />
@@ -56,8 +60,9 @@
     .btn.copy { background:var(--rojo); font-size:1rem; padding:12px 24px; }
     .btn.wa { background:#25D366; } .btn.tg { background:#229ED9; }
     .btn.x { background:#18181F; } .btn.bsky { background:#1185FE; }
-    .btn.fb { background:#1877F2; } .btn.li { background:#0A66C2; }
+    .btn.fb { background:#1877F2; }
     .btn.native { background:var(--azul); }
+    .btn.img { background:var(--blanco); color:var(--azul); border:1.5px solid var(--azul); padding:9.5px 18.5px; }
     .btn.pdf { background:var(--azul); font-size:1rem; padding:13px 26px; }
     .hint { font-size:0.85rem; color:var(--gris); margin-top:12px; }
     .status { min-height:1.2em; font-size:0.85rem; font-weight:600; color:#1a7f37; margin-top:8px; }
@@ -99,18 +104,20 @@
 <div class="tagline-bar">actividades de ocio, cultura y reivindicativas en el distrito de Tetuán, Madrid</div>
 
 <main>
-  <h1>¡Ayuda a difundir!</h1>
-  <p class="lead">Cuantas más personas conozcan la agenda, más fácil será enterarse de lo que pasa en el barrio. Copia el mensaje o compártelo con un botón.</p>
+  <h1><span aria-hidden="true">📣</span> ¡Ayuda a difundir!</h1>
+  <p class="lead">Nuestro barrio está muy activo y, si estás aquí, ¡ya lo sabes! Ayuda a que más gente descubra la vida que tiene Tetuán difundiendo la agenda.</p>
 
   <section id="mensaje-general" aria-labelledby="t-general">
     <h2 id="t-general">Envía este mensaje a tus contactos o comparte en tus redes</h2>
     <div class="msg-box"><pre id="msg1">🗓️ Prueba la Agenda de #Tetuán
-🤳🏾 Recibe avisos de actividades organizadas en tu barrio: talleres, fiestas, conciertos, movilizaciones...
-Canal de información dinamizado por colectivos de la zona 😉
+Talleres, movilizaciones, conciertos, fiestas, charlas, exposiciones...
+🤳🏻 Consulta el calendario en la web o instala la app y guarda las actividades que prefieras en tu agenda personal
+<a href="https://agendadetetuan.github.io/calendario" target="_blank" rel="noopener">https://agendadetetuan.github.io/calendario</a>
 👉🏾 Únete en WhatsApp
 <a href="https://whatsapp.com/channel/0029VaES4k37tkj1KHDp232S" target="_blank" rel="noopener">https://whatsapp.com/channel/0029VaES4k37tkj1KHDp232S</a>
 👉🏾 O en Telegram
 <a href="https://t.me/agendatetuan" target="_blank" rel="noopener">https://t.me/agendatetuan</a>
+Canal de información dinamizado por colectivos de la zona 😉
 ♻️ Comparte este mensaje con contactos o en tus redes</pre></div>
     <div class="actions">
       <button type="button" class="btn copy" data-copy="msg1">📋 Copiar texto</button>
@@ -121,15 +128,15 @@ Canal de información dinamizado por colectivos de la zona 😉
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.829.941z"/></svg>
         Telegram</a>
       <a class="btn fb" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fagendadetetuan.github.io%2Fcalendario%2F" target="_blank" rel="noopener">Facebook</a>
-      <a class="btn li" data-share="linkedin" data-src="msg1" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">LinkedIn</a>
-      <button type="button" class="btn native" data-native="msg1" hidden>↗ Compartir…</button>
+      <button type="button" class="btn native" data-native="msg1" hidden>↗ Compartir con imagen…</button>
+      <a class="btn img" href="cartel-agenda-tetuan.jpg" download="cartel-agenda-de-tetuan.jpg">🖼️ Descargar imagen</a>
     </div>
     <p class="status" role="status" aria-live="polite" data-status="msg1"></p>
-    <p class="hint">Instagram no permite compartir texto desde una web: pulsa «Copiar texto» y pégalo en tu publicación, historia o mensaje. Facebook solo comparte el enlace de la agenda; si quieres añadir el mensaje, cópialo antes.</p>
+    <p class="hint">Instagram no permite compartir texto desde una web: pulsa «Copiar texto» y pégalo en tu publicación, historia o mensaje. Facebook solo comparte el enlace de la agenda; si quieres añadir el mensaje, cópialo antes. Al compartir el enlace, WhatsApp, Telegram, Facebook, X y Bluesky muestran solos la imagen de la agenda. Para adjuntar el cartel: en el móvil, «Compartir con imagen…»; en el ordenador, «Descargar imagen» y súbela tú.</p>
   </section>
 
   <section id="mensaje-corto" aria-labelledby="t-corto">
-    <h2 id="t-corto">Y otro para Twitter y Bluesky</h2>
+    <h2 id="t-corto">Mensaje más corto, para redes sociales como Twitter y Bluesky</h2>
     <div class="msg-box"><pre id="msg2">🗓️ Prueba la Agenda de #Tetuán
 
 👉🏽 Actividades vecinales, cultura, ocio y medio ambiente
@@ -140,6 +147,7 @@ Canal de información dinamizado por colectivos de la zona 😉
       <button type="button" class="btn copy" data-copy="msg2">📋 Copiar texto</button>
       <a class="btn x" data-share="x" data-src="msg2" href="https://x.com/intent/tweet" target="_blank" rel="noopener">X (Twitter)</a>
       <a class="btn bsky" data-share="bluesky" data-src="msg2" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Bluesky</a>
+      <a class="btn img" href="cartel-agenda-tetuan.jpg" download="cartel-agenda-de-tetuan.jpg">🖼️ Descargar imagen</a>
     </div>
     <p class="status" role="status" aria-live="polite" data-status="msg2"></p>
   </section>
@@ -179,8 +187,7 @@ Canal de información dinamizado por colectivos de la zona 😉
   // Enlaces de compartir construidos a partir del propio texto visible (una sola fuente de verdad)
   var builders={
     whatsapp:function(t){return 'https://wa.me/?text='+enc(t);},
-    telegram:function(t){return 'https://t.me/share/url?url='+enc(WEB)+'&text='+enc(t);},
-    linkedin:function(t){return 'https://www.linkedin.com/feed/?shareActive=true&text='+enc(t);},
+    telegram:function(t){return 'https://t.me/share/url?url='+enc(WEB)+'&text='+enc(t.replace(/\nhttps:\/\/agendadetetuan\.github\.io\/calendario(?=\n|$)/,''));},
     x:function(t){return 'https://x.com/intent/tweet?text='+enc(t);},
     bluesky:function(t){return 'https://bsky.app/intent/compose?text='+enc(t);}
   };
@@ -196,9 +203,19 @@ Canal de información dinamizado por colectivos de la zona 😉
     });
   });
   if(navigator.share){
+    var poster=null;
+    if(navigator.canShare){
+      fetch('cartel-agenda-tetuan.jpg').then(function(r){return r.blob();}).then(function(b){
+        var f=new File([b],'cartel-agenda-de-tetuan.jpg',{type:b.type||'image/jpeg'});
+        if(navigator.canShare({files:[f]})) poster=f;
+      }).catch(function(){});
+    }
     document.querySelectorAll('[data-native]').forEach(function(btn){
       btn.hidden=false;
-      btn.addEventListener('click',function(){navigator.share({text:textOf(btn.dataset.native)}).catch(function(){});});
+      btn.addEventListener('click',function(){
+        var d={text:textOf(btn.dataset.native)}; if(poster) d.files=[poster];
+        navigator.share(d).catch(function(){});
+      });
     });
   }
 })();

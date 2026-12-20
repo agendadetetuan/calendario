@@ -186,7 +186,7 @@ def build_event_page(tpl, ev, d, upcoming):
     footer = re.sub(r'\s*·\s*<a href="#" onclick="downloadRSS\(\);return false;">.*?</a>', "", footer, flags=re.S)
     title = f"{ev['title']} · {d.day} {MESES[d.month - 1]} {d.year} | Agenda de Tetuán"
     desc = plain(ev.get("description"), 155) or f"{ev['title']}: {fecha_larga(d)}" + (f", {plain(ev['location'], 60)}" if ev.get("location") else "") + ". Agenda de Tetuán (Madrid)."
-    img = ev.get("image_url") or SITE + "icon-512.png"
+    img = ev.get("image_url") or SITE + "og-agenda-tetuan.jpg"
     tg = telegram_url(ev)
     body = [f'<nav class="crumb" aria-label="Migas de pan"><a href="../../">Agenda de Tetuán</a> › Actividad</nav>',
             f'<article><h1>{esc(ev["title"])}</h1>',
@@ -224,7 +224,8 @@ def build_event_page(tpl, ev, d, upcoming):
   <meta property="og:description" content="{esc(desc)}" />
   <meta property="og:url" content="{url}" />
   <meta property="og:image" content="{esc(img)}" />
-  <meta name="twitter:card" content="{'summary_large_image' if ev.get('image_url') else 'summary'}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="{esc(img)}" />
   <meta name="theme-color" content="#003DA5" />
   <link rel="manifest" href="../../manifest.json" />
   <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png?v=2" />
