@@ -26,9 +26,9 @@
   {
     "id": "563cf631fd",
     "title": "🎭 Musical \"La leyenda del unicornio\" : 🦄 ¡Un unicornio ha perdido a su cría y necesita ayuda!",
-    "datetime": "2026-12-23T12:00:00",
+    "datetime": "2026-12-23T11:00:00.000Z",
     "end_datetime": null,
-    "location": null,
+    "location": "Centro cultural Eduardo Úrculo. Plaza de Donoso, 5. Tetuán, Madrid",
     "description": "🎭 Musical \"La leyenda del unicornio\" : 🦄 ¡Un unicornio ha perdido a su cría y necesita ayuda!\n\n📅 23 de diciembre | 12:00 y 17:30 h\n📍 CC Eduardo Úrculo\n🎟️ Recogida de entradas gratis desde el 22 de diciembre\n\nhttps://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Tetuan/Musical-la-leyenda-del-unicornio/?vgnextfmt=default&vgnextoid=efa121874f3d1a10VgnVCM100000891ecb1aRCRD&vgnextchannel=0813ca5d5fb96010VgnVCM100000dc0ca8c0RCRD",
     "image_url": "https://agendadetetuan.github.io/calendario/images/563cf631fd.jpg",
     "image_hash": "18d02978723ba4f1261fe67cde1806d3",
@@ -58,18 +58,6 @@
     "image_hash": "bbec60d34b07eb151f573f2039c56a6d",
     "source_id": "img_5369_0",
     "created_at": "2026-12-03T19:59:01.398897+00:00"
-  },
-  {
-    "id": "df42e24fce",
-    "title": "Teatro infantil: Turrón en apuros",
-    "datetime": "2026-12-29T13:00:00",
-    "end_datetime": null,
-    "location": "Centro cultural Eduardo Úrculo, Plaza Donoso 5, Madrid",
-    "description": "Martes 29 de diciembre de 2026 a las 13 horas\nCentro cultural Eduardo Úrculo. Plaza Donoso 5\nhttps://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Tetuan/Teatro-infantil-Turron-en-apuros/?vgnextfmt=default&vgnextoid=c9a0fdf78b462a10VgnVCM100000891ecb1aRCRD&vgnextchannel=0813ca5d5fb96010VgnVCM100000dc0ca8c0RCRD",
-    "image_url": "https://agendadetetuan.github.io/calendario/images/df42e24fce.jpg",
-    "image_hash": "391b09f5a63f9b8c6b7d33e7807b0d42",
-    "source_id": "img_5426_0",
-    "created_at": "2026-12-22T14:51:20.764504+00:00"
   },
   {
     "id": "2e90086e53",
