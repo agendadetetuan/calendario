@@ -60,6 +60,18 @@
     "created_at": "2026-12-03T19:59:01.398897+00:00"
   },
   {
+    "id": "270cf6febc",
+    "title": "Teatro infantil: Turrón en apuros",
+    "datetime": "2026-12-29T13:00:00",
+    "end_datetime": null,
+    "location": "Centro cultural Eduardo Úrculo, Plaza Donoso 5, Madrid",
+    "description": "Teatro infantil: Turrón en apuros\n\nMartes 29 de diciembre de 2026 a las 13 horas\n\nCentro cultural Eduardo Úrculo. Plaza Donoso 5\n\nhttps://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Tetuan/Teatro-infantil-Turron-en-apuros/?vgnextfmt=default&vgnextoid=c9a0fdf78b462a10VgnVCM100000891ecb1aRCRD&vgnextchannel=0813ca5d5fb96010VgnVCM100000dc0ca8c0RCRD",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/270cf6febc.jpg",
+    "image_hash": "391b09f5a63f9b8c6b7d33e7807b0d42",
+    "source_id": "img_775_0",
+    "created_at": "2026-12-22T15:00:36.265262+00:00"
+  },
+  {
     "id": "2e90086e53",
     "title": "🥳🥰¡Nuestra biblioteca está de fiesta!🥳🥰",
     "datetime": "2026-12-30T08:00:00.000Z",
