@@ -180,10 +180,6 @@
     .install-banner.show { display:flex; }
     .install-banner .btn-install { background:#fff; color:var(--azul); border:none; padding:6px 14px; border-radius:20px; font-weight:700; font-size:0.78rem; cursor:pointer; margin-left:auto; font-family:'DM Sans',sans-serif; white-space:nowrap; }
     .install-banner .btn-dismiss { background:none; border:none; color:rgba(255,255,255,0.7); font-size:1.1rem; cursor:pointer; padding:0 4px; }
-    .notif-banner { display:none; background:var(--rojo-suave); border-bottom:2px solid var(--rojo-claro); padding:12px 24px; align-items:center; gap:12px; font-size:0.82rem; color:var(--negro); }
-    .notif-banner.show { display:flex; }
-    .notif-banner .btn-notif { background:var(--rojo); color:#fff; border:none; padding:6px 14px; border-radius:20px; font-weight:700; font-size:0.78rem; cursor:pointer; margin-left:auto; font-family:'DM Sans',sans-serif; white-space:nowrap; }
-    .notif-banner .btn-dismiss { background:none; border:none; color:var(--gris-texto); font-size:1.1rem; cursor:pointer; }
 
     footer { border-top:2px solid var(--gris-borde); padding:28px 24px; text-align:center; font-size:0.82rem; color:var(--gris-texto); background:var(--blanco); }
     footer a { color:var(--azul); text-decoration:none; }
@@ -231,13 +227,6 @@
   <div><strong>Instala la app</strong> y ten la agenda siempre a mano</div>
   <button class="btn-install" id="btn-install">Instalar</button>
   <button class="btn-dismiss" id="btn-install-dismiss">✕</button>
-</div>
-
-<div class="notif-banner" id="notif-banner">
-  <span>🔔</span>
-  <div><strong>¿Quieres recibir avisos</strong> de nuevos eventos del barrio?</div>
-  <button class="btn-notif" id="btn-notif">Activar notificaciones</button>
-  <button class="btn-dismiss" id="btn-notif-dismiss">✕</button>
 </div>
 
 <div class="tagline-bar">
@@ -850,25 +839,11 @@ let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(!localStorage.getItem('pwa-dismissed'))document.getElementById('install-banner').classList.add('show');});
 document.getElementById('btn-install').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('install-banner').classList.remove('show');};
 document.getElementById('btn-install-dismiss').onclick=()=>{document.getElementById('install-banner').classList.remove('show');localStorage.setItem('pwa-dismissed','1');};
-window.addEventListener('appinstalled',()=>{document.getElementById('install-banner').classList.remove('show');setTimeout(()=>{if(Notification.permission==='default')document.getElementById('notif-banner').classList.add('show');},2000);});
+window.addEventListener('appinstalled',()=>{document.getElementById('install-banner').classList.remove('show');});
 
-document.getElementById('btn-notif').onclick=async()=>{
-  try{const perm=await Notification.requestPermission();document.getElementById('notif-banner').classList.remove('show');
-  if(perm==='granted'){localStorage.setItem('notif-enabled','1');localStorage.setItem('notif-last-count',allEvents.length);
-    new Notification('✅ Agenda Tetuán',{body:'Notificaciones activadas.',icon:'./icon-192.png'});startNotifPolling();}
-  else{alert('Permite las notificaciones en la configuración del navegador.');}}
-  catch(e){document.getElementById('notif-banner').classList.remove('show');}
-};
-function startNotifPolling(){
-  if(!('Notification'in window)||Notification.permission!=='granted')return;
-  setInterval(async()=>{try{try{const lr=await fetch(BOT_API_URL+'/locations?t='+Date.now(),{cache:'no-store'});if(lr.ok)allLocations=await lr.json();}catch(e){}
-    const r=await fetch(EVENTS_JSON_URL+'?t='+Date.now(),{cache:'no-store'});const fresh=await r.json();const last=parseInt(localStorage.getItem('notif-last-count')||'0');if(fresh.length>last){const newest=fresh[fresh.length-1];new Notification('🗓️ Nuevo evento en Tetuán',{body:newest.title+(newest.location?' · '+newest.location:''),icon:'./icon-192.png'});localStorage.setItem('notif-last-count',fresh.length);}}catch(e){}},30*60*1000);
-}
-if(localStorage.getItem('notif-enabled')==='1'&&Notification.permission==='granted')startNotifPolling();
-document.getElementById('btn-notif-dismiss').onclick=()=>{document.getElementById('notif-banner').classList.remove('show');localStorage.setItem('notif-dismissed','1');};
-
-if('serviceWorker'in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>{if(Notification.permission==='default'&&!localStorage.getItem('notif-dismissed'))setTimeout(()=>document.getElementById('notif-banner').classList.add('show'),5000);});});}
-
+if('serviceWorker'in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./'});});}
+// Limpieza: datos que dejaba la antigua función de avisos en los navegadores que la usaron
+['notif-enabled','notif-last-count','notif-dismissed'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
 
 loadEvents();
 </script>
