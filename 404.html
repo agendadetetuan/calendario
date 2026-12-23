@@ -28,6 +28,8 @@
     .lead { font-size:1.05rem; color:var(--gris); margin-bottom:22px; }
     .btn { display:inline-flex; align-items:center; gap:8px; background:var(--rojo); color:#fff; padding:13px 26px; border-radius:26px; font-weight:700; font-size:1rem; text-decoration:none; }
     .btn:hover { opacity:.9; }
+    .hero { display:grid; grid-template-columns:1fr minmax(180px,290px); gap:36px; align-items:center; }
+    .hero-img img { width:100%; height:auto; display:block; }
     h2 { font-family:'Fraunces',serif; font-size:1.3rem; margin:36px 0 12px; }
     ul { list-style:none; background:var(--blanco); border:1.5px solid var(--borde); border-radius:14px; overflow:hidden; }
     li a { display:flex; gap:14px; align-items:baseline; padding:13px 18px; color:var(--negro); text-decoration:none; border-bottom:1px solid var(--borde); }
@@ -37,7 +39,7 @@
     .what { font-weight:600; }
     footer { border-top:2px solid var(--borde); padding:24px; text-align:center; background:var(--blanco); font-size:0.82rem; color:var(--gris); }
     footer a { color:var(--azul); }
-    @media (max-width:640px) { h1 { font-size:1.7rem; } .brand-name { font-size:1.5rem; } li a { flex-direction:column; gap:2px; } }
+    @media (max-width:640px) { .hero { grid-template-columns:1fr; gap:18px; } .hero-img { max-width:230px; margin:0 auto; } h1 { font-size:1.7rem; } .brand-name { font-size:1.5rem; } li a { flex-direction:column; gap:2px; } }
   </style>
 </head>
 <body>
@@ -55,9 +57,17 @@
 </header>
 
 <main>
-  <h1>No encontramos esta página</h1>
-  <p class="lead">Si buscabas un evento, es posible que ya haya pasado o que la dirección haya cambiado. Esto es lo que viene en el barrio:</p>
-  <a class="btn" href="./">📅 Ver la agenda completa</a>
+  <div class="hero">
+    <div class="hero-text">
+      <h1>No encontramos esta página</h1>
+      <p class="lead">Si buscabas un evento, es posible que ya haya pasado o que la dirección haya cambiado. Esto es lo que viene en el barrio:</p>
+      <a class="btn" href="./">📅 Ver la agenda completa</a>
+    </div>
+    <picture class="hero-img">
+      <source srcset="paloma-ups.webp" type="image/webp" />
+      <img src="paloma-ups.png" width="420" height="486" alt="Dibujo de una paloma con gesto preocupado que dice «ups…»" />
+    </picture>
+  </div>
   <section id="next-wrap" hidden>
     <h2>Próximas actividades</h2>
     <ul id="next"></ul>

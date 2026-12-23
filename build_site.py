@@ -251,6 +251,7 @@ def build_event_page(tpl, ev, d, upcoming):
   {fonts}
   {event_jsonld(ev, d, url)}
   <style>{css}{EXTRA_CSS}</style>
+  <script src="../../cookies.js" defer></script>
 </head>
 <body>
 {header}

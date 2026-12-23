@@ -108,7 +108,11 @@
       .faq-section-header p { padding-left:0; }
       .btn-ch { font-size:0.9rem; padding:11px 18px; }
     }
+      .faq-a code { background:#eef0f6; padding:1px 6px; border-radius:5px; font-size:.9em; }
+    .ck-open { background:var(--azul); color:#fff; border:none; padding:9px 18px; border-radius:20px; font:700 .9rem "DM Sans",sans-serif; cursor:pointer; margin-top:4px; }
+    .ck-open:hover { opacity:.9; }
   </style>
+  <script src="cookies.js" defer></script>
 </head>
 <body>
 
@@ -188,9 +192,13 @@
         <div class="faq-q">¿Con qué frecuencia se actualiza la web?</div>
         <div class="faq-a">La web se actualiza automáticamente en pocos minutos desde que se publica algo en el canal de Telegram. Puede haber algún pequeño retraso técnico puntual, pero en general la información aparece casi en tiempo real.</div>
       </div>
-      <div class="faq-item">
+      <div class="faq-item" id="privacidad">
         <div class="faq-q">¿Qué pasa con mi privacidad?</div>
-        <div class="faq-a">La web solo muestra información que ya es pública: la que se publica voluntariamente en el canal de Telegram de Agenda Tetuán, que es un canal abierto.<br><br>No recogemos ningún dato personal de las personas que visitan la web. No hay registro, no hay cookies de seguimiento, no hay analítica de usuario.<br><br>Si publicas algo en el canal de Telegram y no quieres que aparezca en la web, puedes contactar con nosotras para retirarlo.</div>
+        <div class="faq-a">La web solo muestra información que ya es pública: la que se publica voluntariamente en el canal de Telegram de Agenda Tetuán, que es un canal abierto.<br><br>No hay registro, no hay publicidad y no te pedimos ningún dato personal para consultar la agenda.<br><br>Si lo aceptas, usamos Google Analytics para saber cuánta gente visita la web y qué partes se usan más (más abajo te explicamos qué cookies son).<br><br>Si publicas algo en el canal de Telegram y no quieres que aparezca en la web, puedes contactar con nosotras para retirarlo.</div>
+      </div>
+      <div class="faq-item" id="cookies">
+        <div class="faq-q">¿Qué cookies usa esta web?</div>
+        <div class="faq-a">Solo cookies de analítica, y solo si las aceptas. Son las de Google Analytics (se llaman <code>_ga</code> y <code>_ga_</code> seguido de un código): sirven para contar visitas y ver qué partes de la web se usan, y los datos los trata Google. Si las rechazas, Google Analytics no se carga y no se guarda ninguna de esas cookies.<br><br>Además, tu navegador guarda en tu dispositivo dos datos técnicos que no se envían a ningún sitio: tu elección sobre las cookies y, si cierras el aviso de instalar la app, que no quieres volver a verlo.<br><br>Puedes cambiar tu elección cuando quieras: <button type="button" class="ck-open" data-cookie-settings>🍪 Configurar cookies</button></div>
       </div>
       <div class="faq-item">
         <div class="faq-q">¿Alguien se beneficia económicamente de esta web?</div>
@@ -270,7 +278,7 @@
 
 <footer>
   <a href="https://agendadetetuan.github.io/calendario/" class="back-btn">← Volver a la agenda</a>
-  <p>Agenda Tetuán · Tetuán, Madrid · <a href="https://t.me/agendatetuan" target="_blank">@agendatetuan</a></p>
+  <p>Agenda Tetuán · Tetuán, Madrid · <a href="https://t.me/agendatetuan" target="_blank">@agendatetuan</a> · <a href="#" data-cookie-settings>🍪 Cookies</a></p>
 </footer>
 
 </body>
