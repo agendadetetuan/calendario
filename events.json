@@ -120,6 +120,18 @@
     "created_at": "2026-12-15T12:15:59.281525+00:00"
   },
   {
+    "id": "769a180254",
+    "title": "INTRODUCCIÓN A LA CIBERSEGURIDAD",
+    "datetime": "2027-01-16T18:00:00",
+    "end_datetime": null,
+    "location": "Makespace Madrid, Calle Ruiz Palacios 7, Madrid",
+    "description": "INTRODUCCIÓN A LA CIBERSEGURIDAD. MAKESPACE MADRID. SÁBADO, 16 ENERO 2027, 18H. CALLE RUIZ PALACIOS, 7, MADRID. 2027-01-16T18:00:00CET. POR ALEX \"PINCHITO\". TEORÍA, CRACKERS, CVES, DEFENSAS, HERRAMIENTAS, SOMBREROS.",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/769a180254.jpg",
+    "image_hash": "73a0e21dfbf0d5e84f3362e6202025de",
+    "source_id": "img_5427_0",
+    "created_at": "2026-12-23T13:52:44.523261+00:00"
+  },
+  {
     "id": "manual-1797331373428",
     "title": "Club de lectura: \"Los tiempos idealistas\" de Belén Soto",
     "datetime": "2027-01-25T18:00:00.000Z",
