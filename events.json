@@ -48,6 +48,18 @@
     "created_at": "2026-12-25T11:32:08.951648+00:00"
   },
   {
+    "id": "7b09971a79",
+    "title": "Comida popular",
+    "datetime": "2026-12-28T14:00:00",
+    "end_datetime": null,
+    "location": "Espacio Bellas Vistas, Bellas Vistas, Tetuán, Madrid",
+    "description": "14h - comida popular",
+    "image_url": null,
+    "image_hash": null,
+    "source_id": "img_5432_1",
+    "created_at": "2026-12-26T12:25:59.280650+00:00"
+  },
+  {
     "id": "270cf6febc",
     "title": "Teatro infantil: Turrón en apuros",
     "datetime": "2026-12-29T13:00:00",
