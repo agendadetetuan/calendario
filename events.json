@@ -60,6 +60,18 @@
     "created_at": "2026-12-26T12:25:59.280650+00:00"
   },
   {
+    "id": "6cd52dd074",
+    "title": "Charla: “defendamos los derechos sexuales y reproductivos”",
+    "datetime": "2026-12-28T16:00:00",
+    "end_datetime": null,
+    "location": "Espacio Bellas Vistas, Bellas Vistas, Tetuán, Madrid",
+    "description": "16h - charla “defendamos los derechos sexuales y reproductivos” espacio bellas vistas",
+    "image_url": null,
+    "image_hash": null,
+    "source_id": "img_5432_2",
+    "created_at": "2026-12-26T12:26:02.762290+00:00"
+  },
+  {
     "id": "270cf6febc",
     "title": "Teatro infantil: Turrón en apuros",
     "datetime": "2026-12-29T13:00:00",
