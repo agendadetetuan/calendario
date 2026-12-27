@@ -155,6 +155,17 @@
     "created_at": "2026-12-15T12:15:59.281525+00:00"
   },
   {
+    "id": "manual-1798389658136",
+    "title": "Periferias poéticas",
+    "datetime": "2027-01-09T11:00:00.000Z",
+    "end_datetime": null,
+    "location": "Asociación Vecinal Ventilla-Almenara. Calle Geranios, 22. Tetuán, Madrid",
+    "description": "",
+    "image_url": null,
+    "source_id": "manual",
+    "created_at": "2026-12-27T16:40:58.136Z"
+  },
+  {
     "id": "769a180254",
     "title": "INTRODUCCIÓN A LA CIBERSEGURIDAD",
     "datetime": "2027-01-16T18:00:00",
