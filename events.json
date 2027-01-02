@@ -82,6 +82,18 @@
     "created_at": "2026-12-23T13:52:44.523261+00:00"
   },
   {
+    "id": "4fbe9b6aaf",
+    "title": "Club de lectura 'Salud global': El cerebro en movimiento",
+    "datetime": "2027-01-19T11:00:00",
+    "end_datetime": null,
+    "location": "Biblioteca Pública Municipal María Zambrano, Tetuán, Madrid",
+    "description": "Sesión del club de lectura 'Salud global' sobre El cerebro en movimiento, con José Luis Trejo (Instituto Cajal-CSIC). Martes 19 de enero de 2027 a las 11:00. Biblioteca Pública Municipal María Zambrano (Tetuán, Madrid). Inscripción aquí: https://forms.cloud.microsoft/pages/responsepage.aspx?id=pipTtJUYZEm5wCKxREQnG4KegRLExUJGixu7li1pQjVUQlM4WU9ZRVJGVEpKREpJV0RIMVhFREpSViQlQCN0PWcu&origin=lprLink&route=shorturl",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/4fbe9b6aaf.jpg",
+    "image_hash": "a053cb7d63aa1e00d40eb3a68ee4a8f9",
+    "source_id": "img_798_0",
+    "created_at": "2027-01-02T09:03:48.206759+00:00"
+  },
+  {
     "id": "manual-1797331373428",
     "title": "Club de lectura: \"Los tiempos idealistas\" de Belén Soto",
     "datetime": "2027-01-25T18:00:00.000Z",
