@@ -137,5 +137,16 @@
     "image_url": "https://agendadetetuan.github.io/calendario/images/manual-1797331520723.jpg",
     "source_id": "manual",
     "created_at": "2026-12-15T10:45:26.811Z"
+  },
+  {
+    "id": "manual-1798881263968",
+    "title": "Lecturas de libros de actualidad dramatizadas",
+    "datetime": "2027-03-15T17:00:00.000Z",
+    "end_datetime": null,
+    "location": "Biblioteca María Zambrano. Plaza de Donoso, 5. Tetuán, Madrid",
+    "description": "Desde 'Con Lorcura Teatro', grupo de teatro aficionado y compuesto por mujeres, han diseñado un ciclo de lecturas dramatizadas en bibliotecas.\n\nLas integrantes de Con Lorcura Teatro no solo leerán, sino que añadirán toda su expresividad corporal y vocal para que los y las espectadoras consigamos ver, escuchar y sentir al personaje que está hablando.\n\nLas sesiones se realizarán bimestralmente a la misma hora, tendrán un formato diferente y se abrirá el plazo de inscripción, a través de este enlace, 3 semanas antes de cada sesión:\nhttps://forms.cloud.microsoft/pages/responsepage.aspx?id=pipTtJUYZEm5wCKxREQnG4KegRLExUJGixu7li1pQjVUQlM4WU9ZRVJGVEpKREpJV0RIMVhFREpSViQlQCN0PWcu&route=shorturl",
+    "image_url": "https://agendadetetuan.github.io/calendario/images/manual-1798881263968.jpg",
+    "source_id": "manual",
+    "created_at": "2027-01-02T09:14:29.474Z"
   }
 ]
