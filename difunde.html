@@ -64,6 +64,8 @@
     .btn.native { background:var(--azul); }
     .btn.img { background:var(--blanco); color:var(--azul); border:1.5px solid var(--azul); padding:9.5px 18.5px; }
     .btn.pdf { background:var(--azul); font-size:1rem; padding:13px 26px; }
+    .btn.pdf.alt { background:var(--blanco); color:var(--azul); border:1.5px solid var(--azul); padding:11.5px 24.5px; }
+    .pdf-actions { display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
     .hint { font-size:0.85rem; color:var(--gris); margin-top:12px; }
     .status { min-height:1.2em; font-size:0.85rem; font-weight:600; color:#1a7f37; margin-top:8px; }
 
@@ -161,7 +163,10 @@ Canal de información dinamizado por colectivos de la zona 😉
       </a>
       <div>
         <p>Puedes descargarlo, imprimirlo y colocarlo en tu espacio vecinal, centro cultural, comercio o cualquier espacio del barrio donde pueda verlo más gente</p>
-        <a class="btn pdf" href="https://www.labroma.org/blog/wp-content/uploads/2026/12/agenda-de-tetuan-cartel-a4.pdf" target="_blank" rel="noopener">📥 Descargar cartel en PDF (tamaño A4)</a>
+        <div class="pdf-actions">
+          <a class="btn pdf" href="https://www.labroma.org/blog/wp-content/uploads/2026/12/agenda-de-tetuan-cartel-a4.pdf" target="_blank" rel="noopener">📥 Descargar cartel en PDF (tamaño A4)</a>
+          <a class="btn pdf alt" href="https://www.labroma.org/blog/wp-content/uploads/2026/12/agenda-de-tetuan-cartel-a4-ahorro-tinta.pdf" target="_blank" rel="noopener">🖨️ Versión con ahorro de tinta (PDF A4)</a>
+        </div>
       </div>
     </div>
   </section>
